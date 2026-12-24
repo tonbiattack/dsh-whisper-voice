@@ -173,6 +173,9 @@ technical terms.
   paths and the `speech-to-text` default provider.
 - In the Web UI, open the voice settings and confirm
   **Whisper large-v3-turbo (q5_0)** is listed and selected.
+- Verified end-to-end from a smartphone via DSH Mobile (2026-12-24): speech
+  recorded on the phone was sent to the host DSH Web UI, transcribed by the
+  local `whisper-server`, and inserted into the chat correctly.
 - `npm test` runs the unit tests (configuration and registration).
 
 ## Troubleshooting
