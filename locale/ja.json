@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Whisper large-v3-turbo 音声入力",
+    "description": "日本語と英語の技術用語に最適化したローカル Whisper large-v3-turbo の文字起こしを、マイクボタンで使えるようにします。"
+  }
+}

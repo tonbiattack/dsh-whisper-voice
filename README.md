@@ -1,0 +1,205 @@
+# dsh-whisper-voice
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.2.2--rc.5-blue)](https://github.com/deepseek-ai/deepseek-harness)
+[![GitHub release](https://img.shields.io/github/v/release/tonbiattack/dsh-whisper-voice)](https://github.com/tonbiattack/dsh-whisper-voice/releases)
+
+Local Whisper large-v3-turbo speech-to-text provider for
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). It keeps
+DSH's stock microphone button and voice-input UI, and replaces the default
+SenseVoice recognizer with a local `whisper.cpp` server plus a Japanese/English
+technical-term prompt.
+
+## Why this plugin
+
+DSH's built-in voice input uses SenseVoiceSmall. It is fast and fully local, but
+mixed Japanese/English engineering dictation often loses katakana technical
+terms (for example GitHub → ジタブ, Issue → 臭). This plugin runs Whisper
+large-v3-turbo locally through `whisper.cpp` and primes it with a sentence-style
+prompt containing common engineering terms. On our test clips it kept GitHub,
+Issue, API, SQL, README, pull request, TypeScript, node_modules, and PR intact.
+
+## Features
+
+- Local, offline transcription through `whisper-server` (no cloud API, no API key)
+- Whisper large-v3-turbo q5_0 (574 MB) with a Japanese/English technical prompt
+- Japanese-first default (`ja`), with `auto`, `ja`, `en`, `zh`, and `ko`
+  selectable in the stock DSH voice settings
+- Keeps DSH's existing microphone button, recording flow, and settings UI
+- Registers alongside the shipped SenseVoice provider; switch back at any time
+- Warm server process: the model loads once, then each utterance is transcribed
+  with ~3.3 s latency on a 20-thread CPU (measured)
+- Configurable threads, beam size, best-of, prompt, VAD, timeouts, and queue depth
+
+## Requirements
+
+- DeepSeek Harness **0.2.2-rc.5** or later (tested on 0.2.2-rc.5)
+- Node.js **24.9+** (DSH requirement)
+- Windows x64 for the setup script and tested path; Linux/macOS work with a
+  manually built `whisper-server`
+- About 600 MB disk for the model and ~4 GB RAM while the server is warm
+- A microphone
+
+## Install
+
+Install from GitHub. Pin a tag or a full commit so the install is reproducible:
+
+```sh
+dsh plugin --profile web add github:tonbiattack/dsh-whisper-voice#v1.0.0
+```
+
+Or install a local checkout:
+
+```sh
+dsh plugin --profile web add ./path/to/dsh-whisper-voice
+```
+
+Restart the Web UI after installing. The plugin is a DSH bundle: DSH adds it to
+the profile's bundle list and applies `cordis.patch.yml`.
+
+## Setup
+
+The plugin expects `whisper.cpp` and the model under the DSH home directory:
+
+```text
+~/.dsh/speech-to-text/whisper/
+├── bin/
+│   ├── whisper-server.exe   # whisper-server on Linux/macOS
+│   └── ...                  # whisper.cpp DLLs / shared libraries
+└── models/
+    └── ggml-large-v3-turbo-q5_0.bin
+```
+
+### Windows (PowerShell 7+)
+
+```powershell
+pwsh -NoProfile -File scripts/setup.ps1
+```
+
+The script downloads and verifies:
+
+- whisper.cpp v1.9.2 `whisper-blas-bin-x64.zip`
+- `ggml-large-v3-turbo-q5_0.bin` from Hugging Face
+
+Options: `-WhisperVersion`, `-Model`, `-TargetDir`, `-Force`.
+
+### Manual setup
+
+1. Download `whisper-blas-bin-x64.zip` from the
+   [whisper.cpp v1.9.2 release](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.2)
+   and extract `Release/*` into `~/.dsh/speech-to-text/whisper/bin`.
+2. Download `ggml-large-v3-turbo-q5_0.bin` from
+   [ggerganov/whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp) into
+   `~/.dsh/speech-to-text/whisper/models`.
+3. Verify SHA-256:
+   - `whisper-blas-bin-x64.zip`:
+     `FFE5B47CA8E53A7677949F23A9C4641BBEC4EEE8A5714C3D14B67BB8D7B24A78`
+   - `ggml-large-v3-turbo-q5_0.bin`:
+     `394221709CD5AD1F40C46E6031CA61BCE88931E6E088C188294C6D5A55FFA7E2`
+
+On Linux/macOS, build whisper.cpp and place `whisper-server` in `bin/`. The
+default config resolves `whisper-server` (without `.exe`) on non-Windows.
+
+## Configuration
+
+The bundle's `cordis.patch.yml` sets portable defaults. To override them, edit
+the `speech-to-text-whisper` entry in your profile's `cordis.patch.yml` (or use
+the DSH config editor) and restart the profile.
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `providerId` | `whisper-turbo-local` | Provider id registered with DSH |
+| `serverPath` | `dshHomePath('speech-to-text', 'whisper', 'bin', ...)` | Path to `whisper-server` |
+| `modelPath` | `dshHomePath('speech-to-text', 'whisper', 'models', 'ggml-large-v3-turbo-q5_0.bin')` | Path to a ggml Whisper model |
+| `threads` | CPU count (`NUMBER_OF_PROCESSORS`, fallback 16) | CPU threads passed as `-t` |
+| `beamSize` | `1` in the bundle patch (schema default `5`) | Beam width passed as `-bs` |
+| `bestOf` | `1` in the bundle patch (schema default `5`) | Best-of passed as `-bo` |
+| `language` | `ja` | Default language hint for the server; the UI selection (`auto`, `ja`, `en`, `zh`, `ko`) is honored per request |
+| `prompt` | Japanese/English technical-term sentence | Initial prompt for Japanese/mixed input |
+| `promptEn` | English technical-term list | Initial prompt for English input |
+| `useVad` | `false` | Enable Silero VAD when `vadModelPath` exists |
+| `vadModelPath` | `''` | Optional Silero VAD gguf path |
+| `maxAudioBytes` | `4194304` | Maximum WAV size accepted |
+| `prepareTimeoutMs` | `120000` | Server startup timeout |
+| `inferenceTimeoutMs` | `120000` | Per-request transcription timeout |
+| `idleTimeoutMs` | `0` | Stop the warm server after this idle time (`0` keeps it warm) |
+| `maxPending` | `4` | Maximum queued requests |
+| `graceMs` | `1500` | Subprocess termination grace period |
+| `maxLogBytes` | `65536` | Captured stdout/stderr limit |
+| `maxResponseBytes` | `262144` | Maximum response size |
+
+## Performance
+
+Measured on 2026-12-24 on an Intel Core Ultra 7 265 (20 logical cores, no NVIDIA
+GPU), using 16 kHz mono PCM16 WAV clips of about 6 seconds:
+
+| Settings | Average latency | Notes |
+| --- | --- | --- |
+| `-t 20 -bs 1 -bo 1` | ~3.3 s | Default; accurate on 8 TTS technical clips |
+| `-t 16 -bs 5 -bo 5` | ~4.1 s | Same accuracy on the same clips |
+| `ggml-large-v3-turbo-q8_0.bin` | — | No accuracy or speed gain over q5_0 |
+| `kotoba-bilingual` | — | Produced garbage with the same prompt; rejected |
+
+The model loads once (~8.5 s) when the provider is prepared. With
+`idleTimeoutMs: 0` the server stays warm, so subsequent utterances skip the
+load. The prompt is the biggest accuracy lever for mixed Japanese/English
+technical terms.
+
+## How it works
+
+1. `apply()` validates the configured paths and registers a provider with DSH's
+   `speechToText` service.
+2. `prepare()` spawns `whisper-server` on a free localhost port with the model,
+   language, threads, beam/best-of, and prompt, then polls `/health` until ready.
+3. `transcribe()` posts the canonical 16 kHz mono PCM16 WAV to `/inference` with
+   `response_format=json`, `language`, and `prompt`, and returns
+   `{ text, audioSeconds, inferenceSeconds }`.
+4. Requests are serialized; queue depth, timeouts, and byte limits are enforced.
+   The server is stopped on dispose or on a failed request.
+
+## Compatibility
+
+- Built and verified against DeepSeek Harness **0.2.2-rc.5**.
+- Host-only plugin: it registers a `SpeechProvider` with DSH's `speechToText`
+  service and uses the `subprocess` service. It does not modify the Web UI.
+- Windows x64 is tested. Linux/macOS use the same code with `whisper-server`
+  (no `.exe`), but are not tested in this repository.
+- A DSH release that changes the `speechToText` or `subprocess` service APIs may
+  need a plugin update.
+
+## Verification
+
+- `dsh --profile web --dump-config` shows the resolved `speech-to-text-whisper`
+  paths and the `speech-to-text` default provider.
+- In the Web UI, open the voice settings and confirm
+  **Whisper large-v3-turbo (q5_0)** is listed and selected.
+- `npm test` runs the unit tests (configuration and registration).
+
+## Troubleshooting
+
+- **"whisper-server not found" / "Whisper model not found"**: run
+  `scripts/setup.ps1` or check `serverPath` / `modelPath`.
+- **First recording is slow**: the first request starts the server and loads the
+  model (~8.5 s). Later requests reuse the warm server.
+- **Voice settings shows the provider as standby**: this is expected until the
+  first recording; the provider starts on demand.
+- **Switch back to SenseVoice**: choose `SenseVoice` in the voice settings, or
+  set `speech-to-text.defaultProvider` to `sensevoice-local` in your profile
+  patch.
+- **Memory**: the warm server uses about 3.6 GB private memory. Set
+  `idleTimeoutMs` (for example `300000`) to stop it after idle.
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+## Acknowledgements
+
+- [whisper.cpp](https://github.com/ggml-org/whisper.cpp) by Georgi Gerganov and
+  contributors (MIT)
+- [Whisper](https://github.com/openai/whisper) by OpenAI (MIT)
+- [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (MIT)

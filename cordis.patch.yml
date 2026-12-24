@@ -1,0 +1,16 @@
+# dsh-whisper-voice: local Whisper large-v3-turbo recognizer plus
+# Japanese/technical prompt by default.
+- insert:
+    - id: speech-to-text-whisper
+      name: 'dsh-whisper-voice'
+      config:
+        serverPath: !!js "dshHomePath('speech-to-text', 'whisper', 'bin', process.platform === 'win32' ? 'whisper-server.exe' : 'whisper-server')"
+        modelPath: !!js "dshHomePath('speech-to-text', 'whisper', 'models', 'ggml-large-v3-turbo-q5_0.bin')"
+        threads: !!js "Math.max(1, Number(process.env.NUMBER_OF_PROCESSORS) || 16)"
+        beamSize: 1
+        bestOf: 1
+- id: speech-to-text
+  name: '@deepseek-ai/dsh-experimental-speech-to-text'
+  config:
+    defaultProvider: whisper-turbo-local
+    language: ja

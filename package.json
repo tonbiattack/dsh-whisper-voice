@@ -1,0 +1,64 @@
+{
+  "name": "dsh-whisper-voice",
+  "version": "1.0.0",
+  "description": "Local Whisper large-v3-turbo speech-to-text provider for DeepSeek Harness, tuned for Japanese with English technical terms.",
+  "type": "module",
+  "author": "tonbiattack",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tonbiattack/dsh-whisper-voice.git"
+  },
+  "homepage": "https://github.com/tonbiattack/dsh-whisper-voice#readme",
+  "bugs": {
+    "url": "https://github.com/tonbiattack/dsh-whisper-voice/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "speech-to-text",
+    "whisper",
+    "whisper.cpp",
+    "voice-input",
+    "japanese",
+    "local-first",
+    "offline"
+  ],
+  "scripts": {
+    "setup": "pwsh -NoProfile -File scripts/setup.ps1",
+    "test": "node --test test/"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "scripts/setup.ps1",
+    "README.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-0",
+    "node": ">=24.9.0"
+  }
+}

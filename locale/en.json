@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Whisper large-v3-turbo voice input",
+    "description": "Local Whisper large-v3-turbo transcription tuned for Japanese with English technical terms, used by the microphone button."
+  }
+}
