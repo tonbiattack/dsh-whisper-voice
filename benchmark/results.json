@@ -1,0 +1,2242 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-26T10:59:45.797Z",
+  "dataset": {
+    "path": "benchmark/dataset.json",
+    "utterances": 22,
+    "synthesisOnly": true
+  },
+  "normalization": {
+    "cerAndInsertionRate": "Unicode NFKC, lowercase ASCII letters, then remove everything except Unicode letters, digits and underscore before character-level Levenshtein; insertions are characters in the hypothesis absent from the reference, divided by normalized reference length.",
+    "termExactRate": "Case-sensitive verbatim occurrence of each dataset term (ASCII word-boundary aware for alphanumeric/underscore edges); pooled over all term occurrences.",
+    "timing": "loadMs = process spawn until healthy/ready; coldInferenceMs = first pass-1 inference after load; warmInferenceMedianMs = median of pass-2 inferences (same clips, same order).",
+    "memory": "WorkingSet64/PrivateMemorySize64 of the engine process sampled after pass 2 every 5 clips; maximum reported as warm RSS."
+  },
+  "environment": {
+    "os": "win32 10.0.26300",
+    "osVersion": "Microsoft Windows 11 Pro",
+    "arch": "x64",
+    "cpu": {
+      "model": "Intel(R) Core(TM) Ultra 7 265",
+      "logicalProcessors": 20
+    },
+    "totalMemoryBytes": 33775415296,
+    "gpu": [
+      {
+        "Name": "Trigger 6 External Graphics",
+        "DriverVersion": "1.1.2607.1601"
+      },
+      {
+        "Name": "Intel(R) Graphics",
+        "DriverVersion": "32.0.101.9150"
+      },
+      {
+        "Name": "Trigger 6 External Graphics",
+        "DriverVersion": "1.1.2607.1601"
+      }
+    ],
+    "node": "v26.13.1",
+    "dsh": "0.2.2-rc.5",
+    "whisperCpp": "v1.9.2 (installed by pinned setup script)",
+    "executionDevice": "CPU",
+    "gpuAccelerationUsed": false
+  },
+  "systems": [
+    {
+      "id": "sensevoice",
+      "label": "DSH SenseVoice (small, int8, CPU, 2 threads, Silero VAD)",
+      "engine": "sensevoice",
+      "settings": {
+        "worker": "DSH built-in sensevoice-local worker (dsh-experimental-speech-to-text-sensevoice)",
+        "model": "C:\\Users\\teni2\\.dsh\\speech-to-text\\sensevoice\\models\\sensevoice-onnx\\model.int8.onnx",
+        "modelSha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+        "tokens": "C:\\Users\\teni2\\.dsh\\speech-to-text\\sensevoice\\models\\sensevoice-onnx\\tokens.txt",
+        "vad": "C:\\Users\\teni2\\.dsh\\speech-to-text\\sensevoice\\models\\silero\\silero_vad.onnx",
+        "threads": 2,
+        "executionProvider": "cpu",
+        "language": "per clip (ja/en)",
+        "useInverseTextNormalization": 1,
+        "library": "sherpa-onnx-node 1.13.8"
+      },
+      "loadMs": 2250.67,
+      "memoryMb": {
+        "warmWorkingSet": 410.875,
+        "warmPrivate": 364.58984375
+      },
+      "runs": [
+        {
+          "pass": 1,
+          "utteranceId": "ja-01-haruka",
+          "baseId": "ja-01",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "GitHubのリポジトリにIssueを立てて、APIのSQLクエリを修正してください。",
+          "terms": [
+            "GitHub",
+            "Issue",
+            "API",
+            "SQL"
+          ],
+          "hypothesis": "ジタブのリポジトリに 이슈を立てて、クエリを修正してください。",
+          "inferenceMs": 279.72
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-01-ayumi",
+          "baseId": "ja-01",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "GitHubのリポジトリにIssueを立てて、APIのSQLクエリを修正してください。",
+          "terms": [
+            "GitHub",
+            "Issue",
+            "API",
+            "SQL"
+          ],
+          "hypothesis": "ジタブ の リポジトリ に 異集 を 立 てて  の エルクエリ を 修正 して ください。",
+          "inferenceMs": 229.08
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-02-haruka",
+          "baseId": "ja-02",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "pull requestをレビューして、TypeScriptの型エラーとテストの失敗を直してください。",
+          "terms": [
+            "pull request",
+            "TypeScript"
+          ],
+          "hypothesis": "プルリクエスト を レビュー して、タイプ スクリプト の 片 エラー と テスト の 失敗 を 直してください。",
+          "inferenceMs": 197.13
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-02-ayumi",
+          "baseId": "ja-02",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "pull requestをレビューして、TypeScriptの型エラーとテストの失敗を直してください。",
+          "terms": [
+            "pull request",
+            "TypeScript"
+          ],
+          "hypothesis": "プルリクエスト を レビュー して、タイプ スクリプト の 型 エラー と テスト の 失敗 を 直して ください。",
+          "inferenceMs": 263.2
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-03-haruka",
+          "baseId": "ja-03",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "READMEに再現手順を追記して、Issue番号1234を確認してください。",
+          "terms": [
+            "README",
+            "Issue",
+            "1234"
+          ],
+          "hypothesis": "リエドム に 再現手順 を 追記 して、異週番号 1234 を 確認 して ください。",
+          "inferenceMs": 231.82
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-03-ayumi",
+          "baseId": "ja-03",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "READMEに再現手順を追記して、Issue番号1234を確認してください。",
+          "terms": [
+            "README",
+            "Issue",
+            "1234"
+          ],
+          "hypothesis": "リードム に 再現 手順 を 追記 して、移週 番号 1234 を 確認 して ください。",
+          "inferenceMs": 290.95
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-04-haruka",
+          "baseId": "ja-04",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "DeepSeek Harnessの音声入力プラグインをインストールして、設定を確認してください。",
+          "terms": [
+            "DeepSeek Harness"
+          ],
+          "hypothesis": "ディープシーク ハーネス の 音声 入力 プラグイン を インストール して 設定 を 確認 して ください。",
+          "inferenceMs": 178.93
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-04-ayumi",
+          "baseId": "ja-04",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "DeepSeek Harnessの音声入力プラグインをインストールして、設定を確認してください。",
+          "terms": [
+            "DeepSeek Harness"
+          ],
+          "hypothesis": "ディープ シーク ハーネス の 音声 入力 プラグイン を インストール して 設定 を 確認 して ください。",
+          "inferenceMs": 216.36
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-05-haruka",
+          "baseId": "ja-05",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+          "terms": [
+            "API"
+          ],
+          "hypothesis": "インデックスを追加して、エのレスポンスタイムを改善してください。",
+          "inferenceMs": 153.5
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-05-ayumi",
+          "baseId": "ja-05",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+          "terms": [
+            "API"
+          ],
+          "hypothesis": "インデックス を 追加 して ア の レスポンス タイム を 改善 して ください。",
+          "inferenceMs": 201.02
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-06-haruka",
+          "baseId": "ja-06",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "コミットをプッシュして、PRを作成してください。",
+          "terms": [
+            "PR"
+          ],
+          "hypothesis": "コミットをプッシュしてピーアールを作成してください。",
+          "inferenceMs": 153.6
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-06-ayumi",
+          "baseId": "ja-06",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "コミットをプッシュして、PRを作成してください。",
+          "terms": [
+            "PR"
+          ],
+          "hypothesis": "コミット を プッシュ して スピーアル を 作成 して ください。",
+          "inferenceMs": 157.18
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-07-haruka",
+          "baseId": "ja-07",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "PNPMインストールを実行して、node_modulesを更新してください。",
+          "terms": [
+            "PNPM",
+            "node_modules"
+          ],
+          "hypothesis": "インストールを実行して のでモドエズを更新してください。",
+          "inferenceMs": 177.02
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-07-ayumi",
+          "baseId": "ja-07",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "PNPMインストールを実行して、node_modulesを更新してください。",
+          "terms": [
+            "PNPM",
+            "node_modules"
+          ],
+          "hypothesis": "インストール を 実行 して の でモドエ図 を 更新 して ください。",
+          "inferenceMs": 183.38
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-08-haruka",
+          "baseId": "ja-08",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "Dockerのコンテナを再起動して、YAMLの設定ファイルを確認してください。",
+          "terms": [
+            "Docker",
+            "YAML"
+          ],
+          "hypothesis": "ダッカーの コンテナを再起動して、屋の設定ファイルを 確認して ください。",
+          "inferenceMs": 202.53
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-08-ayumi",
+          "baseId": "ja-08",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "Dockerのコンテナを再起動して、YAMLの設定ファイルを確認してください。",
+          "terms": [
+            "Docker",
+            "YAML"
+          ],
+          "hypothesis": "ダッカー の コンテナ を 再 起動 して、屋 の 設定 ファイル を 確認 して ください。",
+          "inferenceMs": 242.87
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-09-haruka",
+          "baseId": "ja-09",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "server.jsにJSONのレスポンスを追加して、npm installを実行してください。",
+          "terms": [
+            "server.js",
+            "JSON",
+            "npm install"
+          ],
+          "hypothesis": "サーバードットェに自分のレスポンスを追加して、インストールを実行してください。",
+          "inferenceMs": 227.01
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-09-ayumi",
+          "baseId": "ja-09",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "server.jsにJSONのレスポンスを追加して、npm installを実行してください。",
+          "terms": [
+            "server.js",
+            "JSON",
+            "npm install"
+          ],
+          "hypothesis": "サーバードットジェ に ジ の レスポンス を 追加 して インストール を 実行 して ください。",
+          "inferenceMs": 253.86
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-10-haruka",
+          "baseId": "ja-10",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "エラーログを確認して、HTTPステータスコード500の原因を調査してください。",
+          "terms": [
+            "HTTP",
+            "500"
+          ],
+          "hypothesis": "エラーログを確認して、ステータスコード500の原因を調査してください。",
+          "inferenceMs": 214.47
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-10-ayumi",
+          "baseId": "ja-10",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "エラーログを確認して、HTTPステータスコード500の原因を調査してください。",
+          "terms": [
+            "HTTP",
+            "500"
+          ],
+          "hypothesis": "エラーログ を 確認 して、ステータスコード 500 の 原因 を 調査 してください。",
+          "inferenceMs": 256.62
+        },
+        {
+          "pass": 1,
+          "utteranceId": "en-01-zira",
+          "baseId": "en-01",
+          "language": "en",
+          "speaker": "Microsoft Zira Desktop",
+          "synthesis": true,
+          "reference": "Please review the pull request and fix the SQL query in the API.",
+          "terms": [
+            "pull request",
+            "SQL",
+            "API"
+          ],
+          "hypothesis": "Please review the pull request and fix the SQL query in the API.",
+          "inferenceMs": 120.87
+        },
+        {
+          "pass": 1,
+          "utteranceId": "en-02-zira",
+          "baseId": "en-02",
+          "language": "en",
+          "speaker": "Microsoft Zira Desktop",
+          "synthesis": true,
+          "reference": "Install the TypeScript package with pnpm install and update the README.",
+          "terms": [
+            "TypeScript",
+            "pnpm install",
+            "README"
+          ],
+          "hypothesis": "Install the Typescript package with PNPM install and update the Readme.",
+          "inferenceMs": 156.58
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-01-haruka",
+          "baseId": "ja-01",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "GitHubのリポジトリにIssueを立てて、APIのSQLクエリを修正してください。",
+          "terms": [
+            "GitHub",
+            "Issue",
+            "API",
+            "SQL"
+          ],
+          "hypothesis": "ジタブのリポジトリに 이슈を立てて、クエリを修正してください。",
+          "inferenceMs": 188
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-01-ayumi",
+          "baseId": "ja-01",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "GitHubのリポジトリにIssueを立てて、APIのSQLクエリを修正してください。",
+          "terms": [
+            "GitHub",
+            "Issue",
+            "API",
+            "SQL"
+          ],
+          "hypothesis": "ジタブ の リポジトリ に 異集 を 立 てて  の エルクエリ を 修正 して ください。",
+          "inferenceMs": 222.78
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-02-haruka",
+          "baseId": "ja-02",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "pull requestをレビューして、TypeScriptの型エラーとテストの失敗を直してください。",
+          "terms": [
+            "pull request",
+            "TypeScript"
+          ],
+          "hypothesis": "プルリクエスト を レビュー して、タイプ スクリプト の 片 エラー と テスト の 失敗 を 直してください。",
+          "inferenceMs": 202.65
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-02-ayumi",
+          "baseId": "ja-02",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "pull requestをレビューして、TypeScriptの型エラーとテストの失敗を直してください。",
+          "terms": [
+            "pull request",
+            "TypeScript"
+          ],
+          "hypothesis": "プルリクエスト を レビュー して、タイプ スクリプト の 型 エラー と テスト の 失敗 を 直して ください。",
+          "inferenceMs": 228.16
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-03-haruka",
+          "baseId": "ja-03",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "READMEに再現手順を追記して、Issue番号1234を確認してください。",
+          "terms": [
+            "README",
+            "Issue",
+            "1234"
+          ],
+          "hypothesis": "リエドム に 再現手順 を 追記 して、異週番号 1234 を 確認 して ください。",
+          "inferenceMs": 198.9
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-03-ayumi",
+          "baseId": "ja-03",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "READMEに再現手順を追記して、Issue番号1234を確認してください。",
+          "terms": [
+            "README",
+            "Issue",
+            "1234"
+          ],
+          "hypothesis": "リードム に 再現 手順 を 追記 して、移週 番号 1234 を 確認 して ください。",
+          "inferenceMs": 233.45
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-04-haruka",
+          "baseId": "ja-04",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "DeepSeek Harnessの音声入力プラグインをインストールして、設定を確認してください。",
+          "terms": [
+            "DeepSeek Harness"
+          ],
+          "hypothesis": "ディープシーク ハーネス の 音声 入力 プラグイン を インストール して 設定 を 確認 して ください。",
+          "inferenceMs": 230.9
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-04-ayumi",
+          "baseId": "ja-04",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "DeepSeek Harnessの音声入力プラグインをインストールして、設定を確認してください。",
+          "terms": [
+            "DeepSeek Harness"
+          ],
+          "hypothesis": "ディープ シーク ハーネス の 音声 入力 プラグイン を インストール して 設定 を 確認 して ください。",
+          "inferenceMs": 239.01
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-05-haruka",
+          "baseId": "ja-05",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+          "terms": [
+            "API"
+          ],
+          "hypothesis": "インデックスを追加して、エのレスポンスタイムを改善してください。",
+          "inferenceMs": 182.56
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-05-ayumi",
+          "baseId": "ja-05",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+          "terms": [
+            "API"
+          ],
+          "hypothesis": "インデックス を 追加 して ア の レスポンス タイム を 改善 して ください。",
+          "inferenceMs": 211.43
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-06-haruka",
+          "baseId": "ja-06",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "コミットをプッシュして、PRを作成してください。",
+          "terms": [
+            "PR"
+          ],
+          "hypothesis": "コミットをプッシュしてピーアールを作成してください。",
+          "inferenceMs": 147.16
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-06-ayumi",
+          "baseId": "ja-06",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "コミットをプッシュして、PRを作成してください。",
+          "terms": [
+            "PR"
+          ],
+          "hypothesis": "コミット を プッシュ して スピーアル を 作成 して ください。",
+          "inferenceMs": 137.91
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-07-haruka",
+          "baseId": "ja-07",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "PNPMインストールを実行して、node_modulesを更新してください。",
+          "terms": [
+            "PNPM",
+            "node_modules"
+          ],
+          "hypothesis": "インストールを実行して のでモドエズを更新してください。",
+          "inferenceMs": 169.28
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-07-ayumi",
+          "baseId": "ja-07",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "PNPMインストールを実行して、node_modulesを更新してください。",
+          "terms": [
+            "PNPM",
+            "node_modules"
+          ],
+          "hypothesis": "インストール を 実行 して の でモドエ図 を 更新 して ください。",
+          "inferenceMs": 202.54
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-08-haruka",
+          "baseId": "ja-08",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "Dockerのコンテナを再起動して、YAMLの設定ファイルを確認してください。",
+          "terms": [
+            "Docker",
+            "YAML"
+          ],
+          "hypothesis": "ダッカーの コンテナを再起動して、屋の設定ファイルを 確認して ください。",
+          "inferenceMs": 204.77
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-08-ayumi",
+          "baseId": "ja-08",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "Dockerのコンテナを再起動して、YAMLの設定ファイルを確認してください。",
+          "terms": [
+            "Docker",
+            "YAML"
+          ],
+          "hypothesis": "ダッカー の コンテナ を 再 起動 して、屋 の 設定 ファイル を 確認 して ください。",
+          "inferenceMs": 200.85
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-09-haruka",
+          "baseId": "ja-09",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "server.jsにJSONのレスポンスを追加して、npm installを実行してください。",
+          "terms": [
+            "server.js",
+            "JSON",
+            "npm install"
+          ],
+          "hypothesis": "サーバードットェに自分のレスポンスを追加して、インストールを実行してください。",
+          "inferenceMs": 225.55
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-09-ayumi",
+          "baseId": "ja-09",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "server.jsにJSONのレスポンスを追加して、npm installを実行してください。",
+          "terms": [
+            "server.js",
+            "JSON",
+            "npm install"
+          ],
+          "hypothesis": "サーバードットジェ に ジ の レスポンス を 追加 して インストール を 実行 して ください。",
+          "inferenceMs": 236.25
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-10-haruka",
+          "baseId": "ja-10",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "エラーログを確認して、HTTPステータスコード500の原因を調査してください。",
+          "terms": [
+            "HTTP",
+            "500"
+          ],
+          "hypothesis": "エラーログを確認して、ステータスコード500の原因を調査してください。",
+          "inferenceMs": 201.63
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-10-ayumi",
+          "baseId": "ja-10",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "エラーログを確認して、HTTPステータスコード500の原因を調査してください。",
+          "terms": [
+            "HTTP",
+            "500"
+          ],
+          "hypothesis": "エラーログ を 確認 して、ステータスコード 500 の 原因 を 調査 してください。",
+          "inferenceMs": 278.18
+        },
+        {
+          "pass": 2,
+          "utteranceId": "en-01-zira",
+          "baseId": "en-01",
+          "language": "en",
+          "speaker": "Microsoft Zira Desktop",
+          "synthesis": true,
+          "reference": "Please review the pull request and fix the SQL query in the API.",
+          "terms": [
+            "pull request",
+            "SQL",
+            "API"
+          ],
+          "hypothesis": "Please review the pull request and fix the SQL query in the API.",
+          "inferenceMs": 135.49
+        },
+        {
+          "pass": 2,
+          "utteranceId": "en-02-zira",
+          "baseId": "en-02",
+          "language": "en",
+          "speaker": "Microsoft Zira Desktop",
+          "synthesis": true,
+          "reference": "Install the TypeScript package with pnpm install and update the README.",
+          "terms": [
+            "TypeScript",
+            "pnpm install",
+            "README"
+          ],
+          "hypothesis": "Install the Typescript package with PNPM install and update the Readme.",
+          "inferenceMs": 189.61
+        }
+      ],
+      "passes": [
+        {
+          "pass": 1,
+          "clips": 22,
+          "referenceChars": 865,
+          "cer": 0.2901734104046243,
+          "insertionRate": 0.006936416184971098,
+          "termMatches": 7,
+          "termTotal": 48,
+          "termExactRate": 0.14583333333333334,
+          "warmInferenceMedianMs": 208.5
+        },
+        {
+          "pass": 2,
+          "clips": 22,
+          "referenceChars": 865,
+          "cer": 0.2901734104046243,
+          "insertionRate": 0.006936416184971098,
+          "termMatches": 7,
+          "termTotal": 48,
+          "termExactRate": 0.14583333333333334,
+          "warmInferenceMedianMs": 202.595
+        }
+      ],
+      "aggregate": {
+        "pass": 2,
+        "clips": 22,
+        "referenceChars": 865,
+        "cer": 0.2901734104046243,
+        "insertionRate": 0.006936416184971098,
+        "termMatches": 7,
+        "termTotal": 48,
+        "termExactRate": 0.14583333333333334,
+        "warmInferenceMedianMs": 202.595,
+        "coldInferenceMs": 279.72
+      }
+    },
+    {
+      "id": "whisper-prompt",
+      "label": "Whisper large-v3-turbo q5_0 + technical prompt (whisper.cpp server, CPU)",
+      "engine": "whisper",
+      "settings": {
+        "server": "C:\\Users\\teni2\\.dsh\\speech-to-text\\whisper\\bin\\whisper-server.exe",
+        "model": "C:\\Users\\teni2\\.dsh\\speech-to-text\\whisper\\models\\ggml-large-v3-turbo-q5_0.bin",
+        "modelSha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+        "threads": 20,
+        "beamSize": 1,
+        "bestOf": 1,
+        "language": "per clip (ja/en)",
+        "prompt": "Japanese sentence (ja clips) / English term list (en clips), same as plugin defaults",
+        "args": [
+          "-nt",
+          "-bs",
+          "1",
+          "-bo",
+          "1",
+          "-sns"
+        ]
+      },
+      "loadMs": 11209.74,
+      "memoryMb": {
+        "warmWorkingSet": 1030.921875,
+        "warmPrivate": 4068.4296875
+      },
+      "runs": [
+        {
+          "pass": 1,
+          "utteranceId": "ja-01-haruka",
+          "baseId": "ja-01",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "GitHubのリポジトリにIssueを立てて、APIのSQLクエリを修正してください。",
+          "terms": [
+            "GitHub",
+            "Issue",
+            "API",
+            "SQL"
+          ],
+          "hypothesis": "GitHubのリポジトリに Issue を立てて、API の SQL クエリを修正してください。",
+          "inferenceMs": 3927.98
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-01-ayumi",
+          "baseId": "ja-01",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "GitHubのリポジトリにIssueを立てて、APIのSQLクエリを修正してください。",
+          "terms": [
+            "GitHub",
+            "Issue",
+            "API",
+            "SQL"
+          ],
+          "hypothesis": "GitHubのリポジトリに Issue を立てて、API の SQL クエリを修正してください。",
+          "inferenceMs": 4112.96
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-02-haruka",
+          "baseId": "ja-02",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "pull requestをレビューして、TypeScriptの型エラーとテストの失敗を直してください。",
+          "terms": [
+            "pull request",
+            "TypeScript"
+          ],
+          "hypothesis": "プルリクエストをレビューして、TypeScript の型エラーとテストの失敗を直してください。",
+          "inferenceMs": 5449.75
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-02-ayumi",
+          "baseId": "ja-02",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "pull requestをレビューして、TypeScriptの型エラーとテストの失敗を直してください。",
+          "terms": [
+            "pull request",
+            "TypeScript"
+          ],
+          "hypothesis": "プルリクエストをレビューして、TypeScript の型エラーとテストの失敗を直してください。",
+          "inferenceMs": 4881.04
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-03-haruka",
+          "baseId": "ja-03",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "READMEに再現手順を追記して、Issue番号1234を確認してください。",
+          "terms": [
+            "README",
+            "Issue",
+            "1234"
+          ],
+          "hypothesis": "README に再現手順を追記して、 Issue 番号 1234 を確認してください。",
+          "inferenceMs": 4992.29
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-03-ayumi",
+          "baseId": "ja-03",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "READMEに再現手順を追記して、Issue番号1234を確認してください。",
+          "terms": [
+            "README",
+            "Issue",
+            "1234"
+          ],
+          "hypothesis": "README に再現手順を追記して、 Issue 番号1234 を確認してください。",
+          "inferenceMs": 4863.65
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-04-haruka",
+          "baseId": "ja-04",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "DeepSeek Harnessの音声入力プラグインをインストールして、設定を確認してください。",
+          "terms": [
+            "DeepSeek Harness"
+          ],
+          "hypothesis": "Deep Seek Harness の音声入力プラグインをインストールして、設定を確認してください。",
+          "inferenceMs": 4839.57
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-04-ayumi",
+          "baseId": "ja-04",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "DeepSeek Harnessの音声入力プラグインをインストールして、設定を確認してください。",
+          "terms": [
+            "DeepSeek Harness"
+          ],
+          "hypothesis": "Deep Seek Harness の音声入力プラグインをインストールして、設定を確認してください。",
+          "inferenceMs": 3762.83
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-05-haruka",
+          "baseId": "ja-05",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+          "terms": [
+            "API"
+          ],
+          "hypothesis": "インデックスを追加して、API のレスポンスタイムを改善してください。",
+          "inferenceMs": 4705.19
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-05-ayumi",
+          "baseId": "ja-05",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+          "terms": [
+            "API"
+          ],
+          "hypothesis": "インデックスを追加して、API のレスポンスタイムを改善してください。",
+          "inferenceMs": 4101.38
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-06-haruka",
+          "baseId": "ja-06",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "コミットをプッシュして、PRを作成してください。",
+          "terms": [
+            "PR"
+          ],
+          "hypothesis": "コミットをプッシュして、PR を作成してください。",
+          "inferenceMs": 6331.68
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-06-ayumi",
+          "baseId": "ja-06",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "コミットをプッシュして、PRを作成してください。",
+          "terms": [
+            "PR"
+          ],
+          "hypothesis": "コミットをプッシュして、PR を作成してください。",
+          "inferenceMs": 4583.77
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-07-haruka",
+          "baseId": "ja-07",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "PNPMインストールを実行して、node_modulesを更新してください。",
+          "terms": [
+            "PNPM",
+            "node_modules"
+          ],
+          "hypothesis": "PNPM インストールを実行して、node modules を更新してください。",
+          "inferenceMs": 4495.13
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-07-ayumi",
+          "baseId": "ja-07",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "PNPMインストールを実行して、node_modulesを更新してください。",
+          "terms": [
+            "PNPM",
+            "node_modules"
+          ],
+          "hypothesis": "PNPM インストールを実行して、node modules を更新してください。",
+          "inferenceMs": 4449.89
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-08-haruka",
+          "baseId": "ja-08",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "Dockerのコンテナを再起動して、YAMLの設定ファイルを確認してください。",
+          "terms": [
+            "Docker",
+            "YAML"
+          ],
+          "hypothesis": "Dacker のコンテナを再起動して、やめの設定ファイルを確認してください。",
+          "inferenceMs": 4003.81
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-08-ayumi",
+          "baseId": "ja-08",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "Dockerのコンテナを再起動して、YAMLの設定ファイルを確認してください。",
+          "terms": [
+            "Docker",
+            "YAML"
+          ],
+          "hypothesis": "Dacker のコンテナを再起動して、やめの設定ファイルを確認してください。",
+          "inferenceMs": 3707.32
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-09-haruka",
+          "baseId": "ja-09",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "server.jsにJSONのレスポンスを追加して、npm installを実行してください。",
+          "terms": [
+            "server.js",
+            "JSON",
+            "npm install"
+          ],
+          "hypothesis": "server.js に自分のレスポンスを追加して、NPM インストールを実行してください。",
+          "inferenceMs": 3700.17
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-09-ayumi",
+          "baseId": "ja-09",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "server.jsにJSONのレスポンスを追加して、npm installを実行してください。",
+          "terms": [
+            "server.js",
+            "JSON",
+            "npm install"
+          ],
+          "hypothesis": "server.js に実のレスポンスを追加して、NPM インストールを実行してください。",
+          "inferenceMs": 3351.16
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-10-haruka",
+          "baseId": "ja-10",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "エラーログを確認して、HTTPステータスコード500の原因を調査してください。",
+          "terms": [
+            "HTTP",
+            "500"
+          ],
+          "hypothesis": "エラーログを確認して、HTTP Status Code 500 の原因を調査してください。",
+          "inferenceMs": 3339.38
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-10-ayumi",
+          "baseId": "ja-10",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "エラーログを確認して、HTTPステータスコード500の原因を調査してください。",
+          "terms": [
+            "HTTP",
+            "500"
+          ],
+          "hypothesis": "エラーログを確認して、HTTP Status Code 500 の原因を調査してください。",
+          "inferenceMs": 3355.15
+        },
+        {
+          "pass": 1,
+          "utteranceId": "en-01-zira",
+          "baseId": "en-01",
+          "language": "en",
+          "speaker": "Microsoft Zira Desktop",
+          "synthesis": true,
+          "reference": "Please review the pull request and fix the SQL query in the API.",
+          "terms": [
+            "pull request",
+            "SQL",
+            "API"
+          ],
+          "hypothesis": "Please review the pull request and fix the SQL query in the API.",
+          "inferenceMs": 3351.12
+        },
+        {
+          "pass": 1,
+          "utteranceId": "en-02-zira",
+          "baseId": "en-02",
+          "language": "en",
+          "speaker": "Microsoft Zira Desktop",
+          "synthesis": true,
+          "reference": "Install the TypeScript package with pnpm install and update the README.",
+          "terms": [
+            "TypeScript",
+            "pnpm install",
+            "README"
+          ],
+          "hypothesis": "Install the TypeScript package with pnpm install and update the readme",
+          "inferenceMs": 4010.02
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-01-haruka",
+          "baseId": "ja-01",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "GitHubのリポジトリにIssueを立てて、APIのSQLクエリを修正してください。",
+          "terms": [
+            "GitHub",
+            "Issue",
+            "API",
+            "SQL"
+          ],
+          "hypothesis": "GitHubのリポジトリに Issue を立てて、API の SQL クエリを修正してください。",
+          "inferenceMs": 3991.57
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-01-ayumi",
+          "baseId": "ja-01",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "GitHubのリポジトリにIssueを立てて、APIのSQLクエリを修正してください。",
+          "terms": [
+            "GitHub",
+            "Issue",
+            "API",
+            "SQL"
+          ],
+          "hypothesis": "GitHubのリポジトリに Issue を立てて、API の SQL クエリを修正してください。",
+          "inferenceMs": 4041.82
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-02-haruka",
+          "baseId": "ja-02",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "pull requestをレビューして、TypeScriptの型エラーとテストの失敗を直してください。",
+          "terms": [
+            "pull request",
+            "TypeScript"
+          ],
+          "hypothesis": "プルリクエストをレビューして、TypeScript の型エラーとテストの失敗を直してください。",
+          "inferenceMs": 4468.5
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-02-ayumi",
+          "baseId": "ja-02",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "pull requestをレビューして、TypeScriptの型エラーとテストの失敗を直してください。",
+          "terms": [
+            "pull request",
+            "TypeScript"
+          ],
+          "hypothesis": "プルリクエストをレビューして、TypeScript の型エラーとテストの失敗を直してください。",
+          "inferenceMs": 3922.76
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-03-haruka",
+          "baseId": "ja-03",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "READMEに再現手順を追記して、Issue番号1234を確認してください。",
+          "terms": [
+            "README",
+            "Issue",
+            "1234"
+          ],
+          "hypothesis": "README に再現手順を追記して、 Issue 番号 1234 を確認してください。",
+          "inferenceMs": 3628.31
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-03-ayumi",
+          "baseId": "ja-03",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "READMEに再現手順を追記して、Issue番号1234を確認してください。",
+          "terms": [
+            "README",
+            "Issue",
+            "1234"
+          ],
+          "hypothesis": "README に再現手順を追記して、 Issue 番号1234 を確認してください。",
+          "inferenceMs": 3695.51
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-04-haruka",
+          "baseId": "ja-04",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "DeepSeek Harnessの音声入力プラグインをインストールして、設定を確認してください。",
+          "terms": [
+            "DeepSeek Harness"
+          ],
+          "hypothesis": "Deep Seek Harness の音声入力プラグインをインストールして、設定を確認してください。",
+          "inferenceMs": 5050.37
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-04-ayumi",
+          "baseId": "ja-04",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "DeepSeek Harnessの音声入力プラグインをインストールして、設定を確認してください。",
+          "terms": [
+            "DeepSeek Harness"
+          ],
+          "hypothesis": "Deep Seek Harness の音声入力プラグインをインストールして、設定を確認してください。",
+          "inferenceMs": 4541.41
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-05-haruka",
+          "baseId": "ja-05",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+          "terms": [
+            "API"
+          ],
+          "hypothesis": "インデックスを追加して、API のレスポンスタイムを改善してください。",
+          "inferenceMs": 4237.75
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-05-ayumi",
+          "baseId": "ja-05",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+          "terms": [
+            "API"
+          ],
+          "hypothesis": "インデックスを追加して、API のレスポンスタイムを改善してください。",
+          "inferenceMs": 4013.35
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-06-haruka",
+          "baseId": "ja-06",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "コミットをプッシュして、PRを作成してください。",
+          "terms": [
+            "PR"
+          ],
+          "hypothesis": "コミットをプッシュして、PR を作成してください。",
+          "inferenceMs": 4166.14
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-06-ayumi",
+          "baseId": "ja-06",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "コミットをプッシュして、PRを作成してください。",
+          "terms": [
+            "PR"
+          ],
+          "hypothesis": "コミットをプッシュして、PR を作成してください。",
+          "inferenceMs": 3686.9
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-07-haruka",
+          "baseId": "ja-07",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "PNPMインストールを実行して、node_modulesを更新してください。",
+          "terms": [
+            "PNPM",
+            "node_modules"
+          ],
+          "hypothesis": "PNPM インストールを実行して、node modules を更新してください。",
+          "inferenceMs": 3639.22
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-07-ayumi",
+          "baseId": "ja-07",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "PNPMインストールを実行して、node_modulesを更新してください。",
+          "terms": [
+            "PNPM",
+            "node_modules"
+          ],
+          "hypothesis": "PNPM インストールを実行して、node modules を更新してください。",
+          "inferenceMs": 3642.59
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-08-haruka",
+          "baseId": "ja-08",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "Dockerのコンテナを再起動して、YAMLの設定ファイルを確認してください。",
+          "terms": [
+            "Docker",
+            "YAML"
+          ],
+          "hypothesis": "Dacker のコンテナを再起動して、やめの設定ファイルを確認してください。",
+          "inferenceMs": 4579.42
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-08-ayumi",
+          "baseId": "ja-08",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "Dockerのコンテナを再起動して、YAMLの設定ファイルを確認してください。",
+          "terms": [
+            "Docker",
+            "YAML"
+          ],
+          "hypothesis": "Dacker のコンテナを再起動して、やめの設定ファイルを確認してください。",
+          "inferenceMs": 5021.36
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-09-haruka",
+          "baseId": "ja-09",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "server.jsにJSONのレスポンスを追加して、npm installを実行してください。",
+          "terms": [
+            "server.js",
+            "JSON",
+            "npm install"
+          ],
+          "hypothesis": "server.js に自分のレスポンスを追加して、NPM インストールを実行してください。",
+          "inferenceMs": 4109.63
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-09-ayumi",
+          "baseId": "ja-09",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "server.jsにJSONのレスポンスを追加して、npm installを実行してください。",
+          "terms": [
+            "server.js",
+            "JSON",
+            "npm install"
+          ],
+          "hypothesis": "server.js に実のレスポンスを追加して、NPM インストールを実行してください。",
+          "inferenceMs": 4435.87
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-10-haruka",
+          "baseId": "ja-10",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "エラーログを確認して、HTTPステータスコード500の原因を調査してください。",
+          "terms": [
+            "HTTP",
+            "500"
+          ],
+          "hypothesis": "エラーログを確認して、HTTP Status Code 500 の原因を調査してください。",
+          "inferenceMs": 4067.72
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-10-ayumi",
+          "baseId": "ja-10",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "エラーログを確認して、HTTPステータスコード500の原因を調査してください。",
+          "terms": [
+            "HTTP",
+            "500"
+          ],
+          "hypothesis": "エラーログを確認して、HTTP Status Code 500 の原因を調査してください。",
+          "inferenceMs": 3786.22
+        },
+        {
+          "pass": 2,
+          "utteranceId": "en-01-zira",
+          "baseId": "en-01",
+          "language": "en",
+          "speaker": "Microsoft Zira Desktop",
+          "synthesis": true,
+          "reference": "Please review the pull request and fix the SQL query in the API.",
+          "terms": [
+            "pull request",
+            "SQL",
+            "API"
+          ],
+          "hypothesis": "Please review the pull request and fix the SQL query in the API.",
+          "inferenceMs": 4064.24
+        },
+        {
+          "pass": 2,
+          "utteranceId": "en-02-zira",
+          "baseId": "en-02",
+          "language": "en",
+          "speaker": "Microsoft Zira Desktop",
+          "synthesis": true,
+          "reference": "Install the TypeScript package with pnpm install and update the README.",
+          "terms": [
+            "TypeScript",
+            "pnpm install",
+            "README"
+          ],
+          "hypothesis": "Install the TypeScript package with pnpm install and update the readme",
+          "inferenceMs": 4463.65
+        }
+      ],
+      "passes": [
+        {
+          "pass": 1,
+          "clips": 22,
+          "referenceChars": 865,
+          "cer": 0.08786127167630058,
+          "insertionRate": 0.004624277456647399,
+          "termMatches": 33,
+          "termTotal": 48,
+          "termExactRate": 0.6875,
+          "warmInferenceMedianMs": 4107.17
+        },
+        {
+          "pass": 2,
+          "clips": 22,
+          "referenceChars": 865,
+          "cer": 0.08786127167630058,
+          "insertionRate": 0.004624277456647399,
+          "termMatches": 33,
+          "termTotal": 48,
+          "termExactRate": 0.6875,
+          "warmInferenceMedianMs": 4065.9799999999996
+        }
+      ],
+      "aggregate": {
+        "pass": 2,
+        "clips": 22,
+        "referenceChars": 865,
+        "cer": 0.08786127167630058,
+        "insertionRate": 0.004624277456647399,
+        "termMatches": 33,
+        "termTotal": 48,
+        "termExactRate": 0.6875,
+        "warmInferenceMedianMs": 4065.9799999999996,
+        "coldInferenceMs": 3927.98
+      }
+    },
+    {
+      "id": "whisper-no-prompt",
+      "label": "Whisper large-v3-turbo q5_0 without prompt (whisper.cpp server, CPU)",
+      "engine": "whisper",
+      "settings": {
+        "server": "C:\\Users\\teni2\\.dsh\\speech-to-text\\whisper\\bin\\whisper-server.exe",
+        "model": "C:\\Users\\teni2\\.dsh\\speech-to-text\\whisper\\models\\ggml-large-v3-turbo-q5_0.bin",
+        "modelSha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+        "threads": 20,
+        "beamSize": 1,
+        "bestOf": 1,
+        "language": "per clip (ja/en)",
+        "prompt": "none",
+        "args": [
+          "-nt",
+          "-bs",
+          "1",
+          "-bo",
+          "1",
+          "-sns"
+        ]
+      },
+      "loadMs": 9052.79,
+      "memoryMb": {
+        "warmWorkingSet": 783.11328125,
+        "warmPrivate": 3839.76953125
+      },
+      "runs": [
+        {
+          "pass": 1,
+          "utteranceId": "ja-01-haruka",
+          "baseId": "ja-01",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "GitHubのリポジトリにIssueを立てて、APIのSQLクエリを修正してください。",
+          "terms": [
+            "GitHub",
+            "Issue",
+            "API",
+            "SQL"
+          ],
+          "hypothesis": "GTABのリポジトリにイシューを立てて、APIのSQLクエリを修正してください。",
+          "inferenceMs": 3483.23
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-01-ayumi",
+          "baseId": "ja-01",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "GitHubのリポジトリにIssueを立てて、APIのSQLクエリを修正してください。",
+          "terms": [
+            "GitHub",
+            "Issue",
+            "API",
+            "SQL"
+          ],
+          "hypothesis": "GTABのリポジトリにイシューを立てて、APIのSQLクエリを修正してください。",
+          "inferenceMs": 4175.73
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-02-haruka",
+          "baseId": "ja-02",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "pull requestをレビューして、TypeScriptの型エラーとテストの失敗を直してください。",
+          "terms": [
+            "pull request",
+            "TypeScript"
+          ],
+          "hypothesis": "プルリクエストをレビューして、タイプスクリプトの型エラーとテストの失敗を直してください。",
+          "inferenceMs": 3778.1
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-02-ayumi",
+          "baseId": "ja-02",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "pull requestをレビューして、TypeScriptの型エラーとテストの失敗を直してください。",
+          "terms": [
+            "pull request",
+            "TypeScript"
+          ],
+          "hypothesis": "プルリクエストをレビューして、タイプスクリプトの型エラーとテストの失敗を直してください。",
+          "inferenceMs": 4520.26
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-03-haruka",
+          "baseId": "ja-03",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "READMEに再現手順を追記して、Issue番号1234を確認してください。",
+          "terms": [
+            "README",
+            "Issue",
+            "1234"
+          ],
+          "hypothesis": "READOMに再現手順を追記して、イシュー番号1234を確認してください。",
+          "inferenceMs": 4468.68
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-03-ayumi",
+          "baseId": "ja-03",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "READMEに再現手順を追記して、Issue番号1234を確認してください。",
+          "terms": [
+            "README",
+            "Issue",
+            "1234"
+          ],
+          "hypothesis": "リードムに再現手順を追記して、イシュー番号1234を確認してください。",
+          "inferenceMs": 4922.75
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-04-haruka",
+          "baseId": "ja-04",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "DeepSeek Harnessの音声入力プラグインをインストールして、設定を確認してください。",
+          "terms": [
+            "DeepSeek Harness"
+          ],
+          "hypothesis": "Deepseekハーネスの音声入力プラグインをインストールして、設定を確認してください。",
+          "inferenceMs": 4516.98
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-04-ayumi",
+          "baseId": "ja-04",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "DeepSeek Harnessの音声入力プラグインをインストールして、設定を確認してください。",
+          "terms": [
+            "DeepSeek Harness"
+          ],
+          "hypothesis": "Deep Seek Harnessの音声入力プラグインをインストールして、設定を確認してください。",
+          "inferenceMs": 5012.11
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-05-haruka",
+          "baseId": "ja-05",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+          "terms": [
+            "API"
+          ],
+          "hypothesis": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+          "inferenceMs": 4250.24
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-05-ayumi",
+          "baseId": "ja-05",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+          "terms": [
+            "API"
+          ],
+          "hypothesis": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+          "inferenceMs": 4066.34
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-06-haruka",
+          "baseId": "ja-06",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "コミットをプッシュして、PRを作成してください。",
+          "terms": [
+            "PR"
+          ],
+          "hypothesis": "コミットをプッシュして、PRを作成してください。",
+          "inferenceMs": 4261.13
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-06-ayumi",
+          "baseId": "ja-06",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "コミットをプッシュして、PRを作成してください。",
+          "terms": [
+            "PR"
+          ],
+          "hypothesis": "コミットをプッシュしてPRを作成してください。",
+          "inferenceMs": 3721.9
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-07-haruka",
+          "baseId": "ja-07",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "PNPMインストールを実行して、node_modulesを更新してください。",
+          "terms": [
+            "PNPM",
+            "node_modules"
+          ],
+          "hypothesis": "PNPMインストールを実行して、のデモDuezを更新してください。",
+          "inferenceMs": 3983.71
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-07-ayumi",
+          "baseId": "ja-07",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "PNPMインストールを実行して、node_modulesを更新してください。",
+          "terms": [
+            "PNPM",
+            "node_modules"
+          ],
+          "hypothesis": "PNPMインストールを実行して、のデモドエズを更新してください。",
+          "inferenceMs": 4948.25
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-08-haruka",
+          "baseId": "ja-08",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "Dockerのコンテナを再起動して、YAMLの設定ファイルを確認してください。",
+          "terms": [
+            "Docker",
+            "YAML"
+          ],
+          "hypothesis": "Dackerのコンテナを再起動して、やめの設定ファイルを確認してください。",
+          "inferenceMs": 4754.82
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-08-ayumi",
+          "baseId": "ja-08",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "Dockerのコンテナを再起動して、YAMLの設定ファイルを確認してください。",
+          "terms": [
+            "Docker",
+            "YAML"
+          ],
+          "hypothesis": "Dackerのコンテナを再起動して、やめの設定ファイルを確認してください。",
+          "inferenceMs": 5134.4
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-09-haruka",
+          "baseId": "ja-09",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "server.jsにJSONのレスポンスを追加して、npm installを実行してください。",
+          "terms": [
+            "server.js",
+            "JSON",
+            "npm install"
+          ],
+          "hypothesis": "server.jsに自分のレスポンスを追加して、NPMインストールを実行してください。",
+          "inferenceMs": 4477.83
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-09-ayumi",
+          "baseId": "ja-09",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "server.jsにJSONのレスポンスを追加して、npm installを実行してください。",
+          "terms": [
+            "server.js",
+            "JSON",
+            "npm install"
+          ],
+          "hypothesis": "server.jsに実のレスポンスを追加して、NPMインストールを実行してください。",
+          "inferenceMs": 4478.97
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-10-haruka",
+          "baseId": "ja-10",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "エラーログを確認して、HTTPステータスコード500の原因を調査してください。",
+          "terms": [
+            "HTTP",
+            "500"
+          ],
+          "hypothesis": "エラーログを確認して、HTTP Status Code 500の原因を調査してください。",
+          "inferenceMs": 5016.21
+        },
+        {
+          "pass": 1,
+          "utteranceId": "ja-10-ayumi",
+          "baseId": "ja-10",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "エラーログを確認して、HTTPステータスコード500の原因を調査してください。",
+          "terms": [
+            "HTTP",
+            "500"
+          ],
+          "hypothesis": "エラーログを確認して、HTTP Status Code 500の原因を調査してください。",
+          "inferenceMs": 4563.09
+        },
+        {
+          "pass": 1,
+          "utteranceId": "en-01-zira",
+          "baseId": "en-01",
+          "language": "en",
+          "speaker": "Microsoft Zira Desktop",
+          "synthesis": true,
+          "reference": "Please review the pull request and fix the SQL query in the API.",
+          "terms": [
+            "pull request",
+            "SQL",
+            "API"
+          ],
+          "hypothesis": "Please review the pull request and fix the SQL query in the API.",
+          "inferenceMs": 4519.67
+        },
+        {
+          "pass": 1,
+          "utteranceId": "en-02-zira",
+          "baseId": "en-02",
+          "language": "en",
+          "speaker": "Microsoft Zira Desktop",
+          "synthesis": true,
+          "reference": "Install the TypeScript package with pnpm install and update the README.",
+          "terms": [
+            "TypeScript",
+            "pnpm install",
+            "README"
+          ],
+          "hypothesis": "Install the typescript package with pnpm install and update the readme",
+          "inferenceMs": 4259.9
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-01-haruka",
+          "baseId": "ja-01",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "GitHubのリポジトリにIssueを立てて、APIのSQLクエリを修正してください。",
+          "terms": [
+            "GitHub",
+            "Issue",
+            "API",
+            "SQL"
+          ],
+          "hypothesis": "GTABのリポジトリにイシューを立てて、APIのSQLクエリを修正してください。",
+          "inferenceMs": 4786.28
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-01-ayumi",
+          "baseId": "ja-01",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "GitHubのリポジトリにIssueを立てて、APIのSQLクエリを修正してください。",
+          "terms": [
+            "GitHub",
+            "Issue",
+            "API",
+            "SQL"
+          ],
+          "hypothesis": "GTABのリポジトリにイシューを立てて、APIのSQLクエリを修正してください。",
+          "inferenceMs": 4047.78
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-02-haruka",
+          "baseId": "ja-02",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "pull requestをレビューして、TypeScriptの型エラーとテストの失敗を直してください。",
+          "terms": [
+            "pull request",
+            "TypeScript"
+          ],
+          "hypothesis": "プルリクエストをレビューして、タイプスクリプトの型エラーとテストの失敗を直してください。",
+          "inferenceMs": 4522.78
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-02-ayumi",
+          "baseId": "ja-02",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "pull requestをレビューして、TypeScriptの型エラーとテストの失敗を直してください。",
+          "terms": [
+            "pull request",
+            "TypeScript"
+          ],
+          "hypothesis": "プルリクエストをレビューして、タイプスクリプトの型エラーとテストの失敗を直してください。",
+          "inferenceMs": 4130.12
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-03-haruka",
+          "baseId": "ja-03",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "READMEに再現手順を追記して、Issue番号1234を確認してください。",
+          "terms": [
+            "README",
+            "Issue",
+            "1234"
+          ],
+          "hypothesis": "READOMに再現手順を追記して、イシュー番号1234を確認してください。",
+          "inferenceMs": 4673.98
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-03-ayumi",
+          "baseId": "ja-03",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "READMEに再現手順を追記して、Issue番号1234を確認してください。",
+          "terms": [
+            "README",
+            "Issue",
+            "1234"
+          ],
+          "hypothesis": "リードムに再現手順を追記して、イシュー番号1234を確認してください。",
+          "inferenceMs": 4892.42
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-04-haruka",
+          "baseId": "ja-04",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "DeepSeek Harnessの音声入力プラグインをインストールして、設定を確認してください。",
+          "terms": [
+            "DeepSeek Harness"
+          ],
+          "hypothesis": "Deepseekハーネスの音声入力プラグインをインストールして、設定を確認してください。",
+          "inferenceMs": 4750.49
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-04-ayumi",
+          "baseId": "ja-04",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "DeepSeek Harnessの音声入力プラグインをインストールして、設定を確認してください。",
+          "terms": [
+            "DeepSeek Harness"
+          ],
+          "hypothesis": "Deep Seek Harnessの音声入力プラグインをインストールして、設定を確認してください。",
+          "inferenceMs": 4642.61
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-05-haruka",
+          "baseId": "ja-05",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+          "terms": [
+            "API"
+          ],
+          "hypothesis": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+          "inferenceMs": 4523.43
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-05-ayumi",
+          "baseId": "ja-05",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+          "terms": [
+            "API"
+          ],
+          "hypothesis": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+          "inferenceMs": 3996.27
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-06-haruka",
+          "baseId": "ja-06",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "コミットをプッシュして、PRを作成してください。",
+          "terms": [
+            "PR"
+          ],
+          "hypothesis": "コミットをプッシュして、PRを作成してください。",
+          "inferenceMs": 4411.84
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-06-ayumi",
+          "baseId": "ja-06",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "コミットをプッシュして、PRを作成してください。",
+          "terms": [
+            "PR"
+          ],
+          "hypothesis": "コミットをプッシュしてPRを作成してください。",
+          "inferenceMs": 3786.94
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-07-haruka",
+          "baseId": "ja-07",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "PNPMインストールを実行して、node_modulesを更新してください。",
+          "terms": [
+            "PNPM",
+            "node_modules"
+          ],
+          "hypothesis": "PNPMインストールを実行して、のデモDuezを更新してください。",
+          "inferenceMs": 5239.76
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-07-ayumi",
+          "baseId": "ja-07",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "PNPMインストールを実行して、node_modulesを更新してください。",
+          "terms": [
+            "PNPM",
+            "node_modules"
+          ],
+          "hypothesis": "PNPMインストールを実行して、のデモドエズを更新してください。",
+          "inferenceMs": 4482.67
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-08-haruka",
+          "baseId": "ja-08",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "Dockerのコンテナを再起動して、YAMLの設定ファイルを確認してください。",
+          "terms": [
+            "Docker",
+            "YAML"
+          ],
+          "hypothesis": "Dackerのコンテナを再起動して、やめの設定ファイルを確認してください。",
+          "inferenceMs": 4574.44
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-08-ayumi",
+          "baseId": "ja-08",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "Dockerのコンテナを再起動して、YAMLの設定ファイルを確認してください。",
+          "terms": [
+            "Docker",
+            "YAML"
+          ],
+          "hypothesis": "Dackerのコンテナを再起動して、やめの設定ファイルを確認してください。",
+          "inferenceMs": 4513.96
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-09-haruka",
+          "baseId": "ja-09",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "server.jsにJSONのレスポンスを追加して、npm installを実行してください。",
+          "terms": [
+            "server.js",
+            "JSON",
+            "npm install"
+          ],
+          "hypothesis": "server.jsに自分のレスポンスを追加して、NPMインストールを実行してください。",
+          "inferenceMs": 4144.66
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-09-ayumi",
+          "baseId": "ja-09",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "server.jsにJSONのレスポンスを追加して、npm installを実行してください。",
+          "terms": [
+            "server.js",
+            "JSON",
+            "npm install"
+          ],
+          "hypothesis": "server.jsに実のレスポンスを追加して、NPMインストールを実行してください。",
+          "inferenceMs": 4904.3
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-10-haruka",
+          "baseId": "ja-10",
+          "language": "ja",
+          "speaker": "Microsoft Haruka Desktop",
+          "synthesis": true,
+          "reference": "エラーログを確認して、HTTPステータスコード500の原因を調査してください。",
+          "terms": [
+            "HTTP",
+            "500"
+          ],
+          "hypothesis": "エラーログを確認して、HTTP Status Code 500の原因を調査してください。",
+          "inferenceMs": 4066.93
+        },
+        {
+          "pass": 2,
+          "utteranceId": "ja-10-ayumi",
+          "baseId": "ja-10",
+          "language": "ja",
+          "speaker": "Microsoft Ayumi",
+          "synthesis": true,
+          "reference": "エラーログを確認して、HTTPステータスコード500の原因を調査してください。",
+          "terms": [
+            "HTTP",
+            "500"
+          ],
+          "hypothesis": "エラーログを確認して、HTTP Status Code 500の原因を調査してください。",
+          "inferenceMs": 4054.23
+        },
+        {
+          "pass": 2,
+          "utteranceId": "en-01-zira",
+          "baseId": "en-01",
+          "language": "en",
+          "speaker": "Microsoft Zira Desktop",
+          "synthesis": true,
+          "reference": "Please review the pull request and fix the SQL query in the API.",
+          "terms": [
+            "pull request",
+            "SQL",
+            "API"
+          ],
+          "hypothesis": "Please review the pull request and fix the SQL query in the API.",
+          "inferenceMs": 4237.07
+        },
+        {
+          "pass": 2,
+          "utteranceId": "en-02-zira",
+          "baseId": "en-02",
+          "language": "en",
+          "speaker": "Microsoft Zira Desktop",
+          "synthesis": true,
+          "reference": "Install the TypeScript package with pnpm install and update the README.",
+          "terms": [
+            "TypeScript",
+            "pnpm install",
+            "README"
+          ],
+          "hypothesis": "Install the typescript package with pnpm install and update the readme",
+          "inferenceMs": 3952.46
+        }
+      ],
+      "passes": [
+        {
+          "pass": 1,
+          "clips": 22,
+          "referenceChars": 865,
+          "cer": 0.18034682080924855,
+          "insertionRate": 0.004624277456647399,
+          "termMatches": 22,
+          "termTotal": 48,
+          "termExactRate": 0.4583333333333333,
+          "warmInferenceMedianMs": 4478.4
+        },
+        {
+          "pass": 2,
+          "clips": 22,
+          "referenceChars": 865,
+          "cer": 0.18034682080924855,
+          "insertionRate": 0.004624277456647399,
+          "termMatches": 22,
+          "termTotal": 48,
+          "termExactRate": 0.4583333333333333,
+          "warmInferenceMedianMs": 4498.3150000000005
+        }
+      ],
+      "aggregate": {
+        "pass": 2,
+        "clips": 22,
+        "referenceChars": 865,
+        "cer": 0.18034682080924855,
+        "insertionRate": 0.004624277456647399,
+        "termMatches": 22,
+        "termTotal": 48,
+        "termExactRate": 0.4583333333333333,
+        "warmInferenceMedianMs": 4498.3150000000005,
+        "coldInferenceMs": 3483.23
+      }
+    }
+  ]
+}

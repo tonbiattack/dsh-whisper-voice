@@ -211,6 +211,67 @@ the DSH config editor) and restart the profile.
 | `maxLogBytes` | `65536` | Captured stdout/stderr limit |
 | `maxResponseBytes` | `262144` | Maximum response size |
 
+## Benchmark: SenseVoice vs Whisper (Issue #1)
+
+To measure accuracy and speed on the same data, this repository includes a
+reproducible benchmark under [`benchmark/`](benchmark/):
+
+- 22 synthetic 16 kHz mono PCM16 WAV clips (20 Japanese/mixed technical
+  sentences from 2 voices, 2 English sentences from 1 voice), generated with
+  Windows SAPI in `benchmark/generate-audio.ps1`.
+- Raw hypotheses and per-clip metrics in `benchmark/results.json` and
+  `benchmark/results.csv`.
+- The evaluation script `benchmark/run.mjs` runs the stock DSH SenseVoice
+  worker (small, int8, 2 threads, Silero VAD) and `whisper-server` v1.9.2 with
+  large-v3-turbo q5_0 (`-t 20 -bs 1 -bo 1`, with and without the plugin's
+  prompt), twice over all clips.
+- `node benchmark/recompute.mjs` recomputes the summary from the stored raw
+  hypotheses (no models required); headers explain every field.
+
+Results (2026-12-26, Windows 11 Pro x64, Intel Core Ultra 7 265, 20 logical
+cores, 32 GB RAM, no GPU acceleration; Node 26.13.1, DSH 0.2.2-rc.5,
+whisper.cpp v1.9.2, warm server):
+
+| System | CER (normalized) | Technical terms exact | Insertion rate | Load | Cold inference | Warm median | Warm RSS (private) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| DSH SenseVoice small int8, 2 threads, VAD | 0.2902 | 7/48 (14.6%) | 0.0069 | 2.25 s | 0.28 s | 0.20 s | 364.6 MB |
+| Whisper large-v3-turbo q5_0 + prompt | 0.0879 | 33/48 (68.8%) | 0.0046 | 11.21 s | 3.93 s | 4.07 s | 4068.4 MB |
+| Whisper large-v3-turbo q5_0, no prompt | 0.1803 | 22/48 (45.8%) | 0.0046 | 9.05 s | 3.48 s | 4.50 s | 3839.8 MB |
+
+Japanese-only clips (20 of 22) show the same ordering: CER 0.3329 / terms 4/42
+for SenseVoice, 0.1008 / 28/42 with the prompt, 0.2069 / 18/42 without it;
+English-only clips (2) are perfect in CER for all three systems. SenseVoice is
+much faster and smaller, but it rewrites technical terms into katakana or kanji
+(GitHub → ジタブ, Issue → 異集, node_modules → のでモドエズ). Whisper keeps most
+terms with the prompt, but still misses `pull request`, `Docker`, `YAML`,
+`JSON`, `DeepSeek Harness`, `node_modules`, and `npm install`; without the
+prompt it also loses `GitHub`, `Issue`, `TypeScript`, and `README`.
+
+Definitions and measurement conditions:
+
+- CER and insertion rate: Unicode NFKC, lowercase ASCII letters, then keep only
+  Unicode letters, digits, and underscore; character-level Levenshtein. CER is
+  substitutions + deletions + insertions divided by the normalized reference
+  length; insertion rate is insertions divided by normalized reference length.
+- Technical terms: case-sensitive verbatim occurrence of each term, with ASCII
+  word boundaries for tokens that start or end with an ASCII letter, digit, or
+  underscore. `Technical terms exact` is the pooled fraction of terms that
+  occur in the hypothesis.
+- `Cold` = first inference after process start; `warm` = median over a second
+  pass with the same clips and order; `load` = spawn until `/health` or worker
+  ready. Memory is the maximum sampled working set during pass 2 (the CSV also
+  has private memory).
+- Every clip is synthetic TTS, not human speech. `realSpeechIncluded` is
+  `false` in `benchmark/dataset.json`; no real-voice recordings are
+  distributed. The bundled reazon-speech corpus evaluation used earlier was
+  intentionally not shipped because its redistribution conditions were not
+  confirmed.
+- The prompt contains terms that also appear in the dataset, so the
+  prompt-enabled result shows an in-domain case; it is not evidence that
+  unanticipated vocabulary is preserved.
+- Results are from one Windows/CPU machine and one model pair; they are not a
+  cross-platform or GPU benchmark.
+
 ## Performance
 
 Measured on 2026-12-24 on an Intel Core Ultra 7 265 (20 logical cores, no NVIDIA
@@ -226,7 +287,8 @@ GPU), using 16 kHz mono PCM16 WAV clips of about 6 seconds:
 The model loads once (~8.5 s) when the provider is prepared. With
 `idleTimeoutMs: 0` the server stays warm, so subsequent utterances skip the
 load. The prompt is the biggest accuracy lever for mixed Japanese/English
-technical terms.
+technical terms. See [the benchmark](#benchmark-sensevoice-vs-whisper-issue-1)
+for a like-for-like comparison with the stock SenseVoice provider.
 
 ## How it works
 
@@ -260,7 +322,11 @@ technical terms.
 - Verified end-to-end from a smartphone via DSH Mobile (2026-12-24): speech
   recorded on the phone was sent to the host DSH Web UI, transcribed by the
   local `whisper-server`, and inserted into the chat correctly.
-- `npm test` runs the unit tests (configuration and registration).
+- `npm test` runs the unit tests (configuration, registration, and the
+  benchmark metric helpers). To run the end-to-end benchmark, use
+  `node benchmark/run.mjs` and regenerate the summary with
+  `node benchmark/recompute.mjs --write`; it needs the installed SenseVoice
+  model, whisper-server, and the q5_0 model.
 - `npm test` covers worker startup, health polling, inference timeouts and
   cancellations, queue limits, restarts, idle shutdown, dispose, response byte
   limits, and port-conflict retries using mocked subprocess and local HTTP

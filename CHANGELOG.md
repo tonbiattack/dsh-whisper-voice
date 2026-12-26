@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Reproducible SenseVoice vs Whisper benchmark under `benchmark/`: 22 synthetic
+  Japanese/mixed and English clips, raw hypotheses, per-clip metrics, and a
+  recompute script (`benchmark/recompute.mjs`).
+- Benchmark metric unit tests and README comparison table with normalization
+  and measurement conditions.
 - Linux/macOS setup script (`scripts/setup.sh`) with pre-download details, disk
   space checks, pinned SHA-256 verification, idempotent re-runs, and `--check-only`.
 - Linux x64 uses the official whisper.cpp v1.9.2 binary; macOS builds from source.
