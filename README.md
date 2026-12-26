@@ -11,6 +11,31 @@ DSH's stock microphone button and voice-input UI, and replaces the default
 SenseVoice recognizer with a local `whisper.cpp` server plus a Japanese/English
 technical-term prompt.
 
+## Quick overview
+
+- **Install:** `dsh plugin --profile web add github:tonbiattack/dsh-whisper-voice#main`
+  (pin a tag or commit for reproducibility), run the setup script, and restart
+  the Web UI.
+- **Local processing:** audio is transcribed on the host machine by
+  `whisper-server`; no cloud API or API key is used.
+- **Resources:** about 600 MB disk, ~4 GB RAM while the server is warm, and a
+  microphone.
+- **Existing UI:** it keeps DSH's stock microphone button, recording flow, and
+  voice settings.
+
+## Demo
+
+![DSH voice input demo](docs/voice-input-demo.gif)
+
+The GIF shows the real DSH Web UI voice-input flow: click the microphone button,
+record, stop, and the Whisper transcription is inserted into the composer. The
+demo was captured from the running Web UI; the audio fed to the browser
+microphone boundary is a synthetic TTS clip, not a live microphone recording.
+PC DSH runs Whisper on the host machine. When using DSH Mobile, the audio is
+still processed by the host DSH that the phone connects to; the phone itself
+does not run Whisper. A real-microphone end-to-end check from a smartphone is
+described under [Verification](#verification).
+
 ## Why this plugin
 
 DSH's built-in voice input uses SenseVoiceSmall. It is fast and fully local, but
@@ -248,6 +273,18 @@ terms with the prompt, but still misses `pull request`, `Docker`, `YAML`,
 `JSON`, `DeepSeek Harness`, `node_modules`, and `npm install`; without the
 prompt it also loses `GitHub`, `Issue`, `TypeScript`, and `README`.
 
+Example from `ja-01-haruka.wav` (pass 1; reference:
+`GitHubのリポジトリにIssueを立てて、APIのSQLクエリを修正してください。`):
+
+| System | Hypothesis |
+| --- | --- |
+| DSH SenseVoice | ジタブのリポジトリに 이슈を立てて、クエリを修正してください。 |
+| Whisper + prompt | GitHubのリポジトリに Issue を立てて、API の SQL クエリを修正してください。 |
+| Whisper no prompt | GTABのリポジトリにイシューを立てて、APIのSQLクエリを修正してください。 |
+
+The full per-clip hypotheses are in `benchmark/results.json` and
+`benchmark/results.csv`.
+
 Definitions and measurement conditions:
 
 - CER and insertion rate: Unicode NFKC, lowercase ASCII letters, then keep only
@@ -388,6 +425,9 @@ for a like-for-like comparison with the stock SenseVoice provider.
 - Verified end-to-end from a smartphone via DSH Mobile (2026-12-24): speech
   recorded on the phone was sent to the host DSH Web UI, transcribed by the
   local `whisper-server`, and inserted into the chat correctly.
+- The [Demo](#demo) GIF was captured from the running DSH Web UI using the
+  stock voice-input flow; the audio supplied to the browser microphone boundary
+  was a synthetic TTS clip, not a live microphone recording.
 - `npm test` runs the unit tests (configuration, registration, and the
   benchmark metric helpers). To run the end-to-end benchmark, use
   `node benchmark/run.mjs` and regenerate the summary with

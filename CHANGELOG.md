@@ -16,6 +16,9 @@
   with a clear message when a GPU backend fails at startup, and the README
   documents Vulkan build steps and measured CPU/Vulkan numbers on Intel Xe.
   CUDA/Metal/AMD/discrete GPUs are marked unverified.
+- README demo GIF of the real DSH voice-input flow, a quick-start overview
+  (install command, local processing, resources, existing UI), and a
+  side-by-side SenseVoice/Whisper example from the benchmark (Issue #7).
 
 ## 1.0.0 — 2026-12-24
 
