@@ -22,6 +22,7 @@ export const Config = z.object({
   promptEn: z.string().default(DEFAULT_PROMPT_EN),
   useVad: z.boolean().default(false),
   vadModelPath: z.string().default(''),
+  useGpu: z.boolean().default(false),
   maxAudioBytes: z.natural().min(46).default(4 * 1024 * 1024),
   prepareTimeoutMs: z.natural().min(1000).default(120000),
   inferenceTimeoutMs: z.natural().min(1000).default(120000),
@@ -60,6 +61,15 @@ function abortableDelay(ms, signal) {
 
 const MAX_PORT_ATTEMPTS = 3
 const PORT_CONFLICT_PATTERN = /couldn't bind to server socket|address already in use|EADDRINUSE/i
+const GPU_FAILURE_PATTERN = /ggml_vulkan:.*(?:error|fail)|no devices found|ggml_cuda|cublas|cuda error|no GPU found|GPU backend/i
+
+function firstLine(text) {
+  return String(text ?? '').trim().split(/\r?\n/).find(line => line.trim())?.trim() ?? 'unknown error'
+}
+
+function gpuFailureLine(text) {
+  return (String(text ?? '').split(/\r?\n/).find(line => GPU_FAILURE_PATTERN.test(line)) ?? firstLine(text)).trim().slice(0, 300)
+}
 
 class PortUnavailableError extends Error {
   constructor(port, detail) {
@@ -182,7 +192,7 @@ export class WhisperWorker {
     }, abort.signal).then(() => {
       if (this.preparing === task) this.preparing = undefined
       if (this.disposed) return
-      this.publishSteps('ready', 'complete', 'complete')
+      this.publishSteps('ready', 'complete', 'complete', this.gpuFallback ? { message: this.gpuFallback } : {})
     }, error => {
       if (this.preparing === task) this.preparing = undefined
       if (this.disposed) return
@@ -234,17 +244,26 @@ export class WhisperWorker {
   async startWorker(signal) {
     if (this.worker && !this.worker.closed) return this.worker
     if (this.worker?.closed) await this.stop()
-    for (let attempt = 1; ; attempt++) {
+    let useGpu = this.config.useGpu
+    let portAttempt = 1
+    for (;;) {
       signal.throwIfAborted()
       try {
-        return await this.startWorkerOnPort(signal)
+        return await this.startWorkerOnPort(signal, useGpu)
       } catch (error) {
-        if (!(error instanceof PortUnavailableError) || attempt >= MAX_PORT_ATTEMPTS) throw error
+        if (useGpu && !signal.aborted && !(error instanceof PortUnavailableError) && GPU_FAILURE_PATTERN.test(error.stderr ?? '')) {
+          useGpu = false
+          this.gpuFallback = `GPU backend unavailable (${gpuFailureLine(error.stderr)}); retried on CPU (-ng)`
+          portAttempt = 1
+          continue
+        }
+        if (!(error instanceof PortUnavailableError) || portAttempt >= MAX_PORT_ATTEMPTS) throw error
+        portAttempt++
       }
     }
   }
 
-  async startWorkerOnPort(signal) {
+  async startWorkerOnPort(signal, useGpu) {
     const port = await allocatePort()
     const args = [
       this.config.serverPath,
@@ -255,6 +274,7 @@ export class WhisperWorker {
       '--port', String(port),
       '-nt', '-bs', String(this.config.beamSize), '-bo', String(this.config.bestOf), '-sns',
     ]
+    if (!useGpu) args.push('-ng')
     if (this.config.useVad && this.config.vadModelPath && existsSync(this.config.vadModelPath)) {
       args.push('--vad', '-vm', this.config.vadModelPath)
     }
@@ -295,15 +315,18 @@ export class WhisperWorker {
       }
       const stderr = handle.collected.stderr?.readFrom(0).text ?? ''
       if (PORT_CONFLICT_PATTERN.test(stderr)) throw new PortUnavailableError(port, stderr.trim())
-      throw new Error(`whisper-server exited before readiness${stderr ? `: ${stderr.trim()}` : ''}`)
+      const error = new Error(`whisper-server exited before readiness${stderr ? `: ${stderr.trim()}` : ''}`)
+      error.stderr = stderr
+      throw error
     } catch (error) {
       worker.closed = true
       if (this.worker === worker) this.worker = undefined
       try { handle.terminate() } catch (_error) { /* handled below */ }
       await handle.waitForExit().catch(() => {})
-      if (!(error instanceof PortUnavailableError) && !signal.aborted) {
-        const stderr = handle.collected.stderr?.readFrom(0).text ?? ''
-        if (PORT_CONFLICT_PATTERN.test(stderr)) throw new PortUnavailableError(port, stderr.trim())
+      const stderr = handle.collected.stderr?.readFrom(0).text ?? ''
+      if (error instanceof Error && error.stderr === undefined) error.stderr = stderr
+      if (!(error instanceof PortUnavailableError) && !signal.aborted && PORT_CONFLICT_PATTERN.test(stderr)) {
+        throw new PortUnavailableError(port, stderr.trim())
       }
       throw error
     }

@@ -201,6 +201,7 @@ the DSH config editor) and restart the profile.
 | `prompt` | Japanese/English technical-term sentence | Initial prompt for Japanese/mixed input |
 | `promptEn` | English technical-term list | Initial prompt for English input |
 | `useVad` | `false` | Enable Silero VAD when `vadModelPath` exists |
+| `useGpu` | `false` | Start `whisper-server` with GPU backends (omit `-ng`). The default CPU path is explicit (`-ng`). See [GPU acceleration](#gpu-acceleration-issue-6) |
 | `vadModelPath` | `''` | Optional Silero VAD gguf path |
 | `maxAudioBytes` | `4194304` | Maximum WAV size accepted |
 | `prepareTimeoutMs` | `120000` | Server startup timeout |
@@ -271,6 +272,71 @@ Definitions and measurement conditions:
   unanticipated vocabulary is preserved.
 - Results are from one Windows/CPU machine and one model pair; they are not a
   cross-platform or GPU benchmark.
+
+## GPU acceleration (Issue #6)
+
+The plugin ships **CPU by default**: `useGpu` is `false`, so
+`whisper-server` is started with `-ng` (disable GPU) and never depends on a
+GPU backend. This is the only configuration covered by the setup scripts and
+CI, and it is what the benchmark above measured. Set `useGpu: true` in the
+`speech-to-text-whisper` entry only after installing a `whisper-server` build
+with a GPU backend (CUDA, Vulkan, or Metal).
+
+When `useGpu: true` is set and the process exits before readiness with a GPU
+backend error (for example `ggml_vulkan: ...` or `ggml_cuda: ...`), the plugin
+retries once on CPU (`-ng`) and reports
+`GPU backend unavailable (...); retried on CPU (-ng)` in the preparation
+message. This fallback does not mask other startup errors, timeouts, or port
+conflicts.
+
+### Measured example: Intel Xe with Vulkan
+
+Build a Vulkan-enabled `whisper-server` for whisper.cpp v1.9.2 and put it
+(and its DLLs) in `~/.dsh/speech-to-text/whisper/bin` in place of the official
+CPU build. On Windows, `scripts/setup.ps1` installs the pinned CPU build only;
+a GPU build has to be built or fetched separately and verified by you.
+Required for the build: Visual Studio 2022 C++ build tools, CMake, the Vulkan
+SDK (headers, `glslc`, `vulkan-1.lib`, SPIRV-Headers), and a Vulkan-capable
+GPU driver. Example (PowerShell, from a whisper.cpp v1.9.2 source checkout):
+
+```powershell
+cmake -S whisper.cpp-1.9.2 -B bld -G "Visual Studio 17 2022" -A x64 `
+  -DGGML_VULKAN=ON -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_EXAMPLES=OFF `
+  -DWHISPER_BUILD_SERVER=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build bld --config Release --target whisper-server
+```
+
+On Linux use `-DGGML_VULKAN=ON` with your Vulkan development packages and
+`-G Ninja` (or Make); on macOS the equivalent backend is Metal, enabled by
+building whisper.cpp on the Mac.
+
+This repository measured one setup: Intel Core Ultra 7 265 (20 logical
+cores), Intel Graphics Xe (integrated, Vulkan 1.4.350, driver
+32.0.101.9150), Windows 11 Pro x64, whisper.cpp v1.9.2 built with Vulkan from
+source, model `ggml-large-v3-turbo-q5_0.bin`, 22 synthetic clips, same
+`-t 20 -bs 1 -bo 1 -sns`, two passes, `-ng` for CPU. Node 26.13.1.
+
+| Configuration | Load | Cold inference | Warm median | Working set | Private memory (peak) | CER (normalized) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Official CPU/BLAS build, `-ng` (default) | 1.06 s | 3.57 s | 3.83 s | 1061 MB | 4068 MB | 0.0879 |
+| Vulkan-enabled build, `-ng` (CPU) | 0.92 s | 5.03 s | 5.87 s | 840 MB | 1299 MB | 0.0879 |
+| Vulkan-enabled build, `useGpu: true` (Vulkan, Vulkan0) | 1.03 s | 5.06 s | 4.70 s | 954 MB | 1333 MB | 0.0879 |
+
+On this machine Vulkan was **slower** than the official BLAS CPU build
+(warm median 4.70 s vs 3.83 s); it was faster than the CPU path of the
+Vulkan-enabled build (5.87 s). Hypotheses matched the CPU build exactly for
+all three (same CER). Load is process start until `/health`; cold is the
+first inference after load; warm median is over a second pass. Memory is the
+maximum sampled `WorkingSet64` (working set) and `PrivateMemorySize64`
+(private) while warm. `whisper.cpp` does not expose a VRAM counter through
+`whisper-server`; the model was reported as 573.40 MB on `Vulkan0` and the
+private-memory figure includes host memory mapped for the GPU. These numbers
+are one CPU+integrated-GPU observation and not a claim about discrete GPUs.
+
+Not verified: CUDA/NVIDIA, Apple Metal, AMD GPUs, discrete GPUs, and any
+other GPU/driver than the one above. Those configurations can be tried
+with `useGpu: true` and a corresponding backend build; if the backend fails
+at startup, the plugin falls back to CPU and reports the reason.
 
 ## Performance
 
