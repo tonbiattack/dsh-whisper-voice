@@ -186,6 +186,7 @@ test('Config applies documented defaults', () => {
   assert.equal(config.bestOf, 5)
   assert.equal(config.language, 'ja')
   assert.equal(config.useVad, false)
+  assert.equal(config.useGpu, false)
   assert.equal(config.maxAudioBytes, 4 * 1024 * 1024)
   assert.equal(config.maxResponseBytes, 256 * 1024)
   assert.match(config.prompt, /GitHub/)
@@ -533,4 +534,56 @@ test('dispose settles an in-progress preparation promptly', async (t) => {
   await cleanup()
   assert.ok(Date.now() - started < 2000)
   assert.equal(mock.spawns[0].terminateCalls >= 1, true)
+})
+
+test('disables GPU by default and enables it only when useGpu is true', async (t) => {
+  const withDefault = await boot(t, {
+    request(req, res) {
+      if (req.url === '/health') return okHealth(res)
+      req.resume()
+      writeJson(res, 200, { text: 'cpu' })
+    },
+  })
+  await transcribe(withDefault.provider)
+  assert.ok(withDefault.mock.spawns[0].spec.argv.includes('-ng'))
+
+  const withGpu = await boot(t, {
+    config: { useGpu: true },
+    request(req, res) {
+      if (req.url === '/health') return okHealth(res)
+      req.resume()
+      writeJson(res, 200, { text: 'gpu' })
+    },
+  })
+  await transcribe(withGpu.provider)
+  assert.equal(withGpu.mock.spawns[0].spec.argv.includes('-ng'), false)
+})
+
+test('falls back to CPU when the GPU backend fails during startup', async (t) => {
+  const { provider, mock } = await boot(t, {
+    config: { useGpu: true },
+    spawnPlan(index, spec) {
+      if (index === 0) {
+        assert.equal(spec.argv.includes('-ng'), false)
+        return {
+          exit: true,
+          exitCode: 1,
+          stderr: 'ggml_vulkan: Error: Failed to create Vulkan instance: ERROR_INCOMPATIBLE_DRIVER\n',
+        }
+      }
+      assert.ok(spec.argv.includes('-ng'))
+      return {}
+    },
+    request(req, res) {
+      if (req.url === '/health') return okHealth(res)
+      req.resume()
+      writeJson(res, 200, { text: 'CPUフォールバック' })
+    },
+  })
+  provider.preparation.prepare()
+  const ready = await waitForState(provider, state => state.phase === 'ready')
+  assert.match(ready.message, /GPU backend unavailable/)
+  assert.match(ready.message, /CPU/)
+  assert.equal(mock.spawns.length, 2)
+  assert.equal((await transcribe(provider)).text, 'CPUフォールバック')
 })

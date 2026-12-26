@@ -11,6 +11,11 @@
   space checks, pinned SHA-256 verification, idempotent re-runs, and `--check-only`.
 - Linux x64 uses the official whisper.cpp v1.9.2 binary; macOS builds from source.
 - CI smoke-checks the Linux setup script on Ubuntu.
+- GPU options (Issue #6): CPU remains the explicit default (`useGpu: false`,
+  `-ng`); `useGpu: true` enables whisper.cpp GPU backends, falls back to CPU
+  with a clear message when a GPU backend fails at startup, and the README
+  documents Vulkan build steps and measured CPU/Vulkan numbers on Intel Xe.
+  CUDA/Metal/AMD/discrete GPUs are marked unverified.
 
 ## 1.0.0 — 2026-12-24
 

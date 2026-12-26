@@ -9,6 +9,7 @@
         threads: !!js "Math.max(1, Number(process.env.NUMBER_OF_PROCESSORS) || 16)"
         beamSize: 1
         bestOf: 1
+        useGpu: false
 - id: speech-to-text
   name: '@deepseek-ai/dsh-experimental-speech-to-text'
   config:
