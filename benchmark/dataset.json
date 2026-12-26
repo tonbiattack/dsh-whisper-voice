@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "created": "2026-12-26",
+  "license": "MIT",
+  "description": "Japanese/English mixed software-engineering dictation benchmark for dsh-whisper-voice. All clips are synthetic speech rendered with Microsoft SAPI 5 desktop voices on Windows 11 and converted to canonical 16 kHz mono PCM16 WAV with ffmpeg.",
+  "synthesis": {
+    "engine": "Microsoft System.Speech (SAPI 5) desktop voices",
+    "rate": 0,
+    "sampleRate": 16000,
+    "channels": 1,
+    "format": "PCM16 canonical 44-byte-header WAV",
+    "conversion": "ffmpeg -c:a pcm_s16le -ar 16000 -ac 1 -fflags +bitexact -flags:a +bitexact -map_metadata -1"
+  },
+  "realSpeechIncluded": false,
+  "realSpeechNote": "No human recordings are included. Real speech must only be published with documented speaker consent and redistribution rights. The reazon-speech clips used during development were excluded because their distribution terms do not clearly permit redistribution.",
+  "utterances": [
+    {
+      "id": "ja-01-haruka",
+      "baseId": "ja-01",
+      "language": "ja",
+      "text": "GitHubのリポジトリにIssueを立てて、APIのSQLクエリを修正してください。",
+      "terms": ["GitHub", "Issue", "API", "SQL"],
+      "audio": "audio/ja-01-haruka.wav",
+      "speaker": "Microsoft Haruka Desktop",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-01-ayumi",
+      "baseId": "ja-01",
+      "language": "ja",
+      "text": "GitHubのリポジトリにIssueを立てて、APIのSQLクエリを修正してください。",
+      "terms": ["GitHub", "Issue", "API", "SQL"],
+      "audio": "audio/ja-01-ayumi.wav",
+      "speaker": "Microsoft Ayumi",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-02-haruka",
+      "baseId": "ja-02",
+      "language": "ja",
+      "text": "pull requestをレビューして、TypeScriptの型エラーとテストの失敗を直してください。",
+      "terms": ["pull request", "TypeScript"],
+      "audio": "audio/ja-02-haruka.wav",
+      "speaker": "Microsoft Haruka Desktop",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-02-ayumi",
+      "baseId": "ja-02",
+      "language": "ja",
+      "text": "pull requestをレビューして、TypeScriptの型エラーとテストの失敗を直してください。",
+      "terms": ["pull request", "TypeScript"],
+      "audio": "audio/ja-02-ayumi.wav",
+      "speaker": "Microsoft Ayumi",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-03-haruka",
+      "baseId": "ja-03",
+      "language": "ja",
+      "text": "READMEに再現手順を追記して、Issue番号1234を確認してください。",
+      "terms": ["README", "Issue", "1234"],
+      "audio": "audio/ja-03-haruka.wav",
+      "speaker": "Microsoft Haruka Desktop",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-03-ayumi",
+      "baseId": "ja-03",
+      "language": "ja",
+      "text": "READMEに再現手順を追記して、Issue番号1234を確認してください。",
+      "terms": ["README", "Issue", "1234"],
+      "audio": "audio/ja-03-ayumi.wav",
+      "speaker": "Microsoft Ayumi",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-04-haruka",
+      "baseId": "ja-04",
+      "language": "ja",
+      "text": "DeepSeek Harnessの音声入力プラグインをインストールして、設定を確認してください。",
+      "terms": ["DeepSeek Harness"],
+      "audio": "audio/ja-04-haruka.wav",
+      "speaker": "Microsoft Haruka Desktop",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-04-ayumi",
+      "baseId": "ja-04",
+      "language": "ja",
+      "text": "DeepSeek Harnessの音声入力プラグインをインストールして、設定を確認してください。",
+      "terms": ["DeepSeek Harness"],
+      "audio": "audio/ja-04-ayumi.wav",
+      "speaker": "Microsoft Ayumi",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-05-haruka",
+      "baseId": "ja-05",
+      "language": "ja",
+      "text": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+      "terms": ["API"],
+      "audio": "audio/ja-05-haruka.wav",
+      "speaker": "Microsoft Haruka Desktop",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-05-ayumi",
+      "baseId": "ja-05",
+      "language": "ja",
+      "text": "インデックスを追加して、APIのレスポンスタイムを改善してください。",
+      "terms": ["API"],
+      "audio": "audio/ja-05-ayumi.wav",
+      "speaker": "Microsoft Ayumi",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-06-haruka",
+      "baseId": "ja-06",
+      "language": "ja",
+      "text": "コミットをプッシュして、PRを作成してください。",
+      "terms": ["PR"],
+      "audio": "audio/ja-06-haruka.wav",
+      "speaker": "Microsoft Haruka Desktop",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-06-ayumi",
+      "baseId": "ja-06",
+      "language": "ja",
+      "text": "コミットをプッシュして、PRを作成してください。",
+      "terms": ["PR"],
+      "audio": "audio/ja-06-ayumi.wav",
+      "speaker": "Microsoft Ayumi",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-07-haruka",
+      "baseId": "ja-07",
+      "language": "ja",
+      "text": "PNPMインストールを実行して、node_modulesを更新してください。",
+      "terms": ["PNPM", "node_modules"],
+      "audio": "audio/ja-07-haruka.wav",
+      "speaker": "Microsoft Haruka Desktop",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-07-ayumi",
+      "baseId": "ja-07",
+      "language": "ja",
+      "text": "PNPMインストールを実行して、node_modulesを更新してください。",
+      "terms": ["PNPM", "node_modules"],
+      "audio": "audio/ja-07-ayumi.wav",
+      "speaker": "Microsoft Ayumi",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-08-haruka",
+      "baseId": "ja-08",
+      "language": "ja",
+      "text": "Dockerのコンテナを再起動して、YAMLの設定ファイルを確認してください。",
+      "terms": ["Docker", "YAML"],
+      "audio": "audio/ja-08-haruka.wav",
+      "speaker": "Microsoft Haruka Desktop",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-08-ayumi",
+      "baseId": "ja-08",
+      "language": "ja",
+      "text": "Dockerのコンテナを再起動して、YAMLの設定ファイルを確認してください。",
+      "terms": ["Docker", "YAML"],
+      "audio": "audio/ja-08-ayumi.wav",
+      "speaker": "Microsoft Ayumi",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-09-haruka",
+      "baseId": "ja-09",
+      "language": "ja",
+      "text": "server.jsにJSONのレスポンスを追加して、npm installを実行してください。",
+      "terms": ["server.js", "JSON", "npm install"],
+      "audio": "audio/ja-09-haruka.wav",
+      "speaker": "Microsoft Haruka Desktop",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-09-ayumi",
+      "baseId": "ja-09",
+      "language": "ja",
+      "text": "server.jsにJSONのレスポンスを追加して、npm installを実行してください。",
+      "terms": ["server.js", "JSON", "npm install"],
+      "audio": "audio/ja-09-ayumi.wav",
+      "speaker": "Microsoft Ayumi",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-10-haruka",
+      "baseId": "ja-10",
+      "language": "ja",
+      "text": "エラーログを確認して、HTTPステータスコード500の原因を調査してください。",
+      "terms": ["HTTP", "500"],
+      "audio": "audio/ja-10-haruka.wav",
+      "speaker": "Microsoft Haruka Desktop",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "ja-10-ayumi",
+      "baseId": "ja-10",
+      "language": "ja",
+      "text": "エラーログを確認して、HTTPステータスコード500の原因を調査してください。",
+      "terms": ["HTTP", "500"],
+      "audio": "audio/ja-10-ayumi.wav",
+      "speaker": "Microsoft Ayumi",
+      "voiceCulture": "ja-JP",
+      "synthesis": true
+    },
+    {
+      "id": "en-01-zira",
+      "baseId": "en-01",
+      "language": "en",
+      "text": "Please review the pull request and fix the SQL query in the API.",
+      "terms": ["pull request", "SQL", "API"],
+      "audio": "audio/en-01-zira.wav",
+      "speaker": "Microsoft Zira Desktop",
+      "voiceCulture": "en-US",
+      "synthesis": true
+    },
+    {
+      "id": "en-02-zira",
+      "baseId": "en-02",
+      "language": "en",
+      "text": "Install the TypeScript package with pnpm install and update the README.",
+      "terms": ["TypeScript", "pnpm install", "README"],
+      "audio": "audio/en-02-zira.wav",
+      "speaker": "Microsoft Zira Desktop",
+      "voiceCulture": "en-US",
+      "synthesis": true
+    }
+  ]
+}
