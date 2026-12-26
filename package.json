@@ -41,6 +41,7 @@
     "locale/*.json",
     "icon.svg",
     "scripts/setup.ps1",
+    "scripts/setup.sh",
     "README.md",
     "CHANGELOG.md",
     "CONTRIBUTING.md",

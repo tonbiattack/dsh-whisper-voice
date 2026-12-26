@@ -21,3 +21,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - if: runner.os == 'Linux'
+        run: bash -n scripts/setup.sh
+      - if: runner.os == 'Linux'
+        run: |
+          scripts/setup.sh --target-dir "$RUNNER_TEMP/whisper" --skip-model
+          scripts/setup.sh --target-dir "$RUNNER_TEMP/whisper" --check-only --skip-model

@@ -36,8 +36,9 @@ Issue, API, SQL, README, pull request, TypeScript, node_modules, and PR intact.
 
 - DeepSeek Harness **0.2.2-rc.5** or later (tested on 0.2.2-rc.5)
 - Node.js **24.9+** (DSH requirement)
-- Windows x64 for the setup script and tested path; Linux/macOS work with a
-  manually built `whisper-server`
+- Windows x64 and Linux x64 are tested; the setup scripts support both.
+  macOS setup is provided but not verified on macOS hardware (see
+  [Linux and macOS](#linux-and-macos))
 - About 600 MB disk for the model and ~4 GB RAM while the server is warm
 - A microphone
 
@@ -130,6 +131,39 @@ command fails, check network connectivity, free disk space, and write
 permissions for `~/.dsh/speech-to-text/whisper`, then re-run; use `-Force` to
 replace files that exist but fail verification.
 
+### Linux and macOS
+
+The setup script downloads the pinned official whisper.cpp v1.9.2 binary on
+Linux x86_64. On macOS (and other architectures) it builds whisper.cpp v1.9.2
+from source, which needs `git`, `cmake` and a C/C++ compiler (on Apple Silicon,
+`xcode-select --install` and `brew install cmake`). It verifies the binary and
+model before installing them under `~/.dsh/speech-to-text/whisper/`.
+
+```sh
+scripts/setup.sh
+```
+
+Or, after installing the plugin into the `web` profile:
+
+```sh
+bash "$HOME/.dsh/profiles/web/node_modules/dsh-whisper-voice/scripts/setup.sh"
+```
+
+The script prints the download source, destination, and size before downloading,
+checks free disk space, verifies the asset and model with pinned SHA-256 hashes,
+and re-runs safely when files already match. Options: `--target-dir DIR`,
+`--force`, `--check-only`, `--skip-model`. Only `v1.9.2` and
+`ggml-large-v3-turbo-q5_0.bin` are pinned; other versions or models are rejected
+with an instruction to build/download and verify them manually.
+
+Verified on Linux x86_64 in WSL Ubuntu 24.04.3 (Node.js 24.12.0): `npm test`
+passes, `setup.sh` installs and verifies the official binary and model, and the
+installed `whisper-server` transcribes Japanese and mixed English/Japanese
+16 kHz WAV clips. macOS (both the source build and the Apple Silicon binary) was
+not verified on macOS hardware. Linux `whisper-server` requires a
+`libstdc++`/`libgomp` runtime present on mainstream distributions; the official
+archive bundles its whisper.cpp shared libraries next to `whisper-server`.
+
 ### Manual setup
 
 1. Download `whisper-blas-bin-x64.zip` from the
@@ -144,8 +178,10 @@ replace files that exist but fail verification.
    - `ggml-large-v3-turbo-q5_0.bin`:
      `394221709CD5AD1F40C46E6031CA61BCE88931E6E088C188294C6D5A55FFA7E2`
 
-On Linux/macOS, build whisper.cpp and place `whisper-server` in `bin/`. The
-default config resolves `whisper-server` (without `.exe`) on non-Windows.
+On Linux/macOS, use `scripts/setup.sh` (see
+[Linux and macOS](#linux-and-macos)) or build whisper.cpp and place
+`whisper-server` in `bin/`. The default config resolves `whisper-server`
+(without `.exe`) on non-Windows.
 
 ## Configuration
 
@@ -209,8 +245,9 @@ technical terms.
 - Built and verified against DeepSeek Harness **0.2.2-rc.5**.
 - Host-only plugin: it registers a `SpeechProvider` with DSH's `speechToText`
   service and uses the `subprocess` service. It does not modify the Web UI.
-- Windows x64 is tested. Linux/macOS use the same code with `whisper-server`
-  (no `.exe`), but are not tested in this repository.
+- Windows x64 and Linux x64 are tested (Linux in WSL Ubuntu 24.04.3).
+  macOS and other architectures build the same code and use `whisper-server`
+  without `.exe`, but are not verified on macOS hardware in this repository.
 - A DSH release that changes the `speechToText` or `subprocess` service APIs may
   need a plugin update.
 
@@ -236,7 +273,8 @@ technical terms.
 ## Troubleshooting
 
 - **"whisper-server not found" / "Whisper model not found"**: run
-  `scripts/setup.ps1` or check `serverPath` / `modelPath`.
+  `scripts/setup.ps1` (Windows) or `scripts/setup.sh` (Linux/macOS) or check
+  `serverPath` / `modelPath`.
 - **First recording is slow**: the first request starts the server and loads the
   model (~8.5 s). Later requests reuse the warm server.
 - **Voice settings shows the provider as standby**: this is expected until the
