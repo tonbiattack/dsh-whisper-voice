@@ -1,6 +1,7 @@
 # dsh-whisper-voice
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/tonbiattack/dsh-whisper-voice/actions/workflows/ci.yml/badge.svg)](https://github.com/tonbiattack/dsh-whisper-voice/actions/workflows/ci.yml)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.2.2--rc.5-blue)](https://github.com/deepseek-ai/deepseek-harness)
 [![GitHub release](https://img.shields.io/github/v/release/tonbiattack/dsh-whisper-voice)](https://github.com/tonbiattack/dsh-whisper-voice/releases)
 
@@ -177,6 +178,14 @@ technical terms.
   recorded on the phone was sent to the host DSH Web UI, transcribed by the
   local `whisper-server`, and inserted into the chat correctly.
 - `npm test` runs the unit tests (configuration and registration).
+- `npm test` covers worker startup, health polling, inference timeouts and
+  cancellations, queue limits, restarts, idle shutdown, dispose, response byte
+  limits, and port-conflict retries using mocked subprocess and local HTTP
+  servers. It does not download the Whisper model or run the real server.
+- CI runs `npm ci` and `npm test` on Windows and Ubuntu with Node.js 24 on every
+  push to `main` and every pull request; see
+  [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Run the same commands
+  locally with `npm ci && npm test`.
 
 ## Troubleshooting
 
