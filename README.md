@@ -58,6 +58,31 @@ dsh plugin --profile web add ./path/to/dsh-whisper-voice
 Restart the Web UI after installing. The plugin is a DSH bundle: DSH adds it to
 the profile's bundle list and applies `cordis.patch.yml`.
 
+### Quick start from a fresh state (Windows x64)
+
+With PowerShell 7+ and DSH already installed, run both lines from the same
+PowerShell prompt:
+
+```powershell
+dsh plugin --profile web add github:tonbiattack/dsh-whisper-voice#main
+pwsh -NoProfile -File "$HOME/.dsh/profiles/web/node_modules/dsh-whisper-voice/scripts/setup.ps1"
+```
+
+The first line installs the plugin bundle into the `web` profile. The second
+line is the single setup command: it prints the download source, destination,
+and size, downloads and SHA-256-verifies whisper.cpp v1.9.2 (CPU/BLAS) and the
+large-v3-turbo q5_0 model, and installs them under
+`~/.dsh/speech-to-text/whisper/`. Then restart the Web UI and select **Whisper
+large-v3-turbo (q5_0)** in the voice settings. Re-running the setup command is
+safe: files that already match the pinned SHA-256 are reused, and an incomplete
+or mismatched file is never replaced in place without verification.
+
+The automatic downloader accepts only the pinned, verified assets
+(`v1.9.2` and `ggml-large-v3-turbo-q5_0.bin`). For another release or model,
+use [Manual setup](#manual-setup) and verify its hash yourself; passing an
+unregistered version or model to the script fails with an instruction instead
+of silently installing an unverified executable.
+
 ## Setup
 
 The plugin expects `whisper.cpp` and the model under the DSH home directory:
@@ -73,16 +98,37 @@ The plugin expects `whisper.cpp` and the model under the DSH home directory:
 
 ### Windows (PowerShell 7+)
 
+From a repository checkout:
+
 ```powershell
 pwsh -NoProfile -File scripts/setup.ps1
 ```
 
-The script downloads and verifies:
+Or, after installing the plugin into the `web` profile, call the copy under the
+profile's `node_modules` (this is the command used in Quick start above).
 
-- whisper.cpp v1.9.2 `whisper-blas-bin-x64.zip`
-- `ggml-large-v3-turbo-q5_0.bin` from Hugging Face
+Before downloading, the script prints the source URL, destination path, and
+download size. It downloads and verifies:
 
-Options: `-WhisperVersion`, `-Model`, `-TargetDir`, `-Force`.
+- whisper.cpp v1.9.2 `whisper-blas-bin-x64.zip` (about 20 MB)
+- `ggml-large-v3-turbo-q5_0.bin` from Hugging Face (about 574 MB)
+
+The model is written to a temporary `.part` file, verified against its pinned
+SHA-256, and only then moved into place as
+`~/.dsh/speech-to-text/whisper/models/ggml-large-v3-turbo-q5_0.bin`. If download,
+verification, disk space, or permissions fail, the temporary file is removed
+and the command exits with a clear error; nothing unverified is left active.
+The script also checks disk space against the target drive, verifies the
+existing `whisper-server.exe` hash when reused, and starts `whisper-server.exe
+--help` to confirm the binary runs.
+
+Options: `-WhisperVersion`, `-Model`, `-TargetDir`, `-Force`, `-CheckOnly`.
+`-WhisperVersion` and `-Model` accept only the pinned version/model; for any
+other release, use Manual setup. `-CheckOnly` verifies an existing installation
+without downloading. Exit code is non-zero on any verification failure. If the
+command fails, check network connectivity, free disk space, and write
+permissions for `~/.dsh/speech-to-text/whisper`, then re-run; use `-Force` to
+replace files that exist but fail verification.
 
 ### Manual setup
 
