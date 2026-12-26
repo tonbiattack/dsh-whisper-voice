@@ -58,18 +58,57 @@ function abortableDelay(ms, signal) {
   })
 }
 
-async function allocatePort() {
-  const server = createServer()
-  await new Promise((resolve, reject) => {
-    server.once('error', reject)
-    server.listen(0, '127.0.0.1', () => { server.off('error', reject); resolve() })
-  })
-  const port = server.address().port
-  await new Promise(resolve => server.close(resolve))
-  return port
+const MAX_PORT_ATTEMPTS = 3
+const PORT_CONFLICT_PATTERN = /couldn't bind to server socket|address already in use|EADDRINUSE/i
+
+class PortUnavailableError extends Error {
+  constructor(port, detail) {
+    super(`Whisper server could not bind to 127.0.0.1:${port}${detail ? `: ${detail}` : ''}`)
+    this.port = port
+  }
 }
 
-class WhisperWorker {
+/** Read response bytes with a real byte cap, cancelling the stream as soon as it is exceeded. */
+async function readResponseText(response, limit, signal) {
+  if (!response.body) throw new Error('Whisper server returned an empty response')
+  const reader = response.body.getReader()
+  const chunks = []
+  let total = 0
+  let truncated = false
+  try {
+    for (;;) {
+      signal.throwIfAborted()
+      const { done, value } = await reader.read()
+      if (done) break
+      total += value.byteLength
+      if (total > limit) { truncated = true; break }
+      chunks.push(value)
+    }
+  } finally {
+    try { await reader.cancel() } catch (_error) { /* already closed or aborted */ }
+    try { reader.releaseLock() } catch (_error) { /* already released */ }
+  }
+  return { text: Buffer.concat(chunks).toString('utf8'), truncated }
+}
+
+async function allocatePort() {
+  const server = createServer()
+  try {
+    await new Promise((resolve, reject) => {
+      server.once('error', reject)
+      server.listen(0, '127.0.0.1', () => { server.off('error', reject); resolve() })
+    })
+    return server.address().port
+  } catch (error) {
+    throw new Error(`Failed to allocate a local Whisper port: ${error instanceof Error ? error.message : String(error)}`, { cause: error })
+  } finally {
+    if (server.listening) await new Promise(resolve => server.close(resolve))
+  }
+}
+
+export { allocatePort }
+
+export class WhisperWorker {
   constructor(ctx, config) {
     this.ctx = ctx
     this.config = config
@@ -138,18 +177,20 @@ class WhisperWorker {
     this.publishSteps('loading', 'complete', 'running', { startedAt: Date.now() })
     task.settled = this.enqueue(async signal => {
       const worker = await this.startWorker(signal)
-      if (signal.aborted) return
-      this.publishSteps('ready', 'complete', 'complete')
+      if (signal.aborted) throw signal.reason
       return worker
-    }, abort.signal).catch(error => {
+    }, abort.signal).then(() => {
+      if (this.preparing === task) this.preparing = undefined
+      if (this.disposed) return
+      this.publishSteps('ready', 'complete', 'complete')
+    }, error => {
+      if (this.preparing === task) this.preparing = undefined
       if (this.disposed) return
       if (abort.signal.aborted) {
         this.publishSteps('standby', 'complete', 'pending')
         return
       }
       this.publishSteps('failed', 'complete', 'failed', { message: error instanceof Error ? error.message : String(error) })
-    }).finally(() => {
-      if (this.preparing === task) this.preparing = undefined
     })
   }
 
@@ -193,6 +234,17 @@ class WhisperWorker {
   async startWorker(signal) {
     if (this.worker && !this.worker.closed) return this.worker
     if (this.worker?.closed) await this.stop()
+    for (let attempt = 1; ; attempt++) {
+      signal.throwIfAborted()
+      try {
+        return await this.startWorkerOnPort(signal)
+      } catch (error) {
+        if (!(error instanceof PortUnavailableError) || attempt >= MAX_PORT_ATTEMPTS) throw error
+      }
+    }
+  }
+
+  async startWorkerOnPort(signal) {
     const port = await allocatePort()
     const args = [
       this.config.serverPath,
@@ -242,12 +294,17 @@ class WhisperWorker {
         await abortableDelay(250, signal)
       }
       const stderr = handle.collected.stderr?.readFrom(0).text ?? ''
+      if (PORT_CONFLICT_PATTERN.test(stderr)) throw new PortUnavailableError(port, stderr.trim())
       throw new Error(`whisper-server exited before readiness${stderr ? `: ${stderr.trim()}` : ''}`)
     } catch (error) {
       worker.closed = true
       if (this.worker === worker) this.worker = undefined
       try { handle.terminate() } catch (_error) { /* handled below */ }
       await handle.waitForExit().catch(() => {})
+      if (!(error instanceof PortUnavailableError) && !signal.aborted) {
+        const stderr = handle.collected.stderr?.readFrom(0).text ?? ''
+        if (PORT_CONFLICT_PATTERN.test(stderr)) throw new PortUnavailableError(port, stderr.trim())
+      }
       throw error
     }
   }
@@ -269,9 +326,9 @@ class WhisperWorker {
       const timeout = setTimeout(() => controller.abort(new Error('Whisper transcription timed out')), this.config.inferenceTimeoutMs)
       try {
         const response = await fetch(`${worker.url}/inference`, { method: 'POST', body: form, signal: combined })
-        const raw = await response.text()
+        const { text: raw, truncated } = await readResponseText(response, this.config.maxResponseBytes, combined)
         if (!response.ok) throw new Error(`Whisper server error (${response.status}): ${raw.slice(0, 500)}`)
-        if (raw.length > this.config.maxResponseBytes) throw new Error('Whisper response exceeded the byte limit')
+        if (truncated) throw new Error('Whisper response exceeded the byte limit')
         let parsed
         try { parsed = JSON.parse(raw) } catch (error) { throw new Error('Whisper server returned invalid JSON', { cause: error }) }
         const text = textFromResponse(parsed).trim()
